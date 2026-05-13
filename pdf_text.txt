@@ -1,0 +1,1247 @@
+Kementerian Pendidikan Tinggi, Sains, dan Teknologi 
+ Jalan Jenderal Sudirman, Senayan, Jakarta Pusat 10270 
+ https://bima.kemdiktisaintek.go.id
+PROTEKSI ISI PROPOSAL
+Dilarang menyalin, menyimpan, memperbanyak sebagian atau seluruh isi proposal ini dalam bentuk apapun 
+ kecuali oleh pengusul dan pengelola administrasi penelitian dan pengabdian kepada masyarakat
+PROPOSAL PENELITIAN
+Rencana Pelaksanaan Penelitian: tahun 2026 s.d. tahun 2026
+NO. DOKUMEN: PP-25070102112
+1. JUDUL PENELITIAN
+Pengembangan Sistem Smart Kurir Semi- Otonom Berbasis Intelligent Transportation System pada Area 
+Terbatas Dalam Mendukung Ekosistem Warganegara Digital
+Bidang Fokus
+Tema
+Topik (jika ada)
+Prioritas Riset
+Transportasi
+Intelligent transportation 
+system
+Manajemen transportasi 
+logistik
+Hilirisasi dan 
+industrialisasi 
+Rumpun Ilmu Level 1
+Rumpun Ilmu Level 2
+Rumpun Ilmu Level 3
+ILMU TEKNIK
+TEKNIK ELEKTRO DAN 
+INFORMATIKA
+Teknik Informatika
+Skema Penelitian
+Strata (Dasar/Terapan/
+Pengembangan)
+Nilai SBK
+Target Akhir 
+TKT
+Lama 
+Kegiatan
+Penelitian Dosen 
+Pemula
+Riset Dasar
+ 50.000.000
+3
+1 Tahun
+2. IDENTITAS PENGUSUL
+Nama, Peran
+Jenis
+Program Studi/Bagian 
+Bidang Tugas
+ID Sinta
+DEDEN MOH ALFIANSYAH
+8052773674130053 
+ Ketua Pengusul 
+Universitas Horizon 
+Indonesia
+Dosen
+Teknologi Informasi
+Bertanggung jawab 
+penuh dalam 
+perencanaan, 
+pengelolaan, dan 
+pengendalian seluruh 
+kegiatan pengembangan 
+Sistem Smart Kurir 
+Semi-Otonom. 
+Menyusun roadmap dan 
+arsitektur sistem 
+Intelligent 
+Transportation System 
+(ITS) yang terintegrasi 
+dengan teknologi 
+Internet of Things (IoT) 
+serta sistem kendali 
+semi-otonom. 
+Mengoordinasikan 
+pembagian tugas dosen 
+dan mahasiswa, 
+memastikan 
+ketercapaian target dan 
+luaran kegiatan, serta 
+mengawasi proses 
+perancangan, 
+implementasi, dan 
+pengujian sistem pada 
+area terbatas. 
+Melakukan pengambilan 
+keputusan strategis, 
+evaluasi hasil uji coba 
+sistem, penyusunan 
+laporan akhir, serta 
+publikasi ilmiah dan 
+diseminasi hasil 
+kegiatan sebagai 
+6954047
+
+---
+Nama, Peran
+Jenis
+Program Studi/Bagian 
+Bidang Tugas
+ID Sinta
+kontribusi terhadap 
+pengembangan 
+ekosistem warganegara 
+digital.
+LIA EKA SEPTI
+4253767669300003 
+ Anggota 
+Universitas Singaperbangsa 
+Karawang
+Dosen
+Pendidikan 
+Masyarakat
+bertanggung jawab pada 
+aspek keterlibatan dan 
+pendampingan 
+masyarakat dalam 
+penerapan Sistem Smart 
+Kurir Semi-Otonom. 
+Tugas meliputi 
+identifikasi kebutuhan 
+dan kesiapan 
+masyarakat di area 
+terbatas, pelaksanaan 
+sosialisasi dan edukasi 
+penggunaan sistem, 
+serta pendampingan 
+dalam proses uji coba 
+pemanfaatan Smart 
+Kurir. Selain itu, Anggota 
+Mengumpulkan 
+masukan dan umpan 
+balik dari masyarakat 
+sebagai bahan evaluasi 
+untuk penyempurnaan 
+sistem, serta 
+memastikan penerapan 
+teknologi mendukung 
+literasi digital dan 
+penguatan ekosistem 
+warganegara digital.
+6976403
+WILLYS
+0403128807 
+ Anggota 
+Universitas Horizon 
+Indonesia
+Dosen
+Informatika
+bertanggung jawab 
+dalam pengembangan 
+perangkat lunak dan 
+sistem informasi 
+pendukung Smart Kurir 
+Semi-Otonom. Tugas 
+meliputi perancangan 
+dan implementasi 
+aplikasi berbasis web 
+atau mobile untuk 
+monitoring, pelacakan, 
+dan pengendalian 
+sistem, pengelolaan 
+basis data, serta 
+penerapan keamanan 
+informasi. Selain itu, 
+Anggota Dosen 2 
+melakukan analisis data 
+hasil pengujian sistem 
+dan memastikan 
+aplikasi yang 
+dikembangkan 
+mendukung penggunaan 
+teknologi secara 
+bertanggung jawab 
+dalam ekosistem 
+warganegara digital.
+6767881
+MUHAMAD RAEYNAL A.A
+4112755201240117 
+ Mahasiswa 
+HORIZON UNIVERSITY 
+INDONESIA
+Mahasis
+wa
+INFORMATIKA
+bertugas membantu 
+pengembangan 
+perangkat lunak dan 
+aplikasi pendukung 
+Smart Kurir Semi-
+Otonom, khususnya 
+pada pembuatan 
+antarmuka aplikasi 
+monitoring dan 
+pelacakan. Mahasiswa 
+-
+
+---
+Nama, Peran
+Jenis
+Program Studi/Bagian 
+Bidang Tugas
+ID Sinta
+membantu pengelolaan 
+data hasil pengujian, 
+melakukan uji coba 
+aplikasi, serta 
+mendokumentasikan 
+penggunaan sistem. 
+Selain itu, mahasiswa 
+berperan dalam 
+memastikan sistem 
+mudah digunakan dan 
+mendukung penerapan 
+warganegara digital 
+yang bertanggung 
+jawab.
+DEWA PERMANA
+4112755201240151 
+ Mahasiswa 
+HORIZON UNIVERSITY 
+INDONESIA
+Mahasis
+wa
+INFORMATIKA
+bertugas membantu 
+pengembangan aspek 
+teknis perangkat keras 
+Smart Kurir Semi-
+Otonom, meliputi 
+pemasangan dan 
+pengujian sensor, 
+mikrokontroler, serta 
+sistem komunikasi data 
+berbasis IoT. Mahasiswa 
+melakukan pengujian 
+dasar navigasi dan 
+keselamatan sistem 
+pada area terbatas, 
+mendokumentasikan 
+hasil pengujian, serta 
+membantu proses 
+integrasi perangkat 
+keras dengan sistem 
+yang dikembangkan 
+oleh tim dosen.
+-
+3. MITRA KERJASAMA PENELITIAN (Jika Ada)
+Pelaksanaan penelitian dapat melibatkan mitra kerjasama yaitu mitra kerjasama dalam melaksanakan 
+penelitian, mitra sebagai calon pengguna hasil penelitian, atau mitra investor
+Mitra
+Nama Mitra
+Dana
+4.  LUARAN DAN TARGET CAPAIAN
+Luaran Wajib
+Tahun 
+Luaran
+Kategori Luaran
+Jenis Luaran
+Status target 
+capaian
+Keterangan
+1
+Artikel di Jurnal
+Artikel di Jurnal Bereputasi 
+Nasional Terindeks SINTA 1-4
+Accepted/Published
+Luaran yang 
+ditargetkan dalam 
+penelitian ini 
+meliputi: (1) 
+prototipe sistem 
+smart kurir semi-
+otonom berbasis 
+ITS, (2) artikel 
+ilmiah yang 
+dipublikasikan 
+pada jurnal 
+nasional 
+terakreditasi SINTA 
+1–4, (3) model 
+arsitektur sistem 
+smart logistics area 
+terbatas, serta (4) 
+dokumentasi teknis 
+sebagai referensi 
+pengembangan 
+sistem serupa di 
+
+---
+masa mendatang.
+5. BIDANG STRATEGIS
+8 Bidang Strategis
+Rumusan Masalah
+Uraian
+8. Hilirisasi & 
+Industrialisasi
+8.5 Transformasi Digital dan AI Belum 
+Dimanfaatkan sebagai Enabler Hilirisasi 
+Kegiatan penelitian ini difokuskan 
+pada pengembangan dan 
+penerapan Sistem Smart Kurir Semi-
+Otonom Berbasis Intelligent 
+Transportation System (ITS) 
+sebagai bentuk pemanfaatan 
+transformasi digital dan kecerdasan 
+buatan untuk mendukung proses 
+hilirisasi layanan logistik pada area 
+terbatas. Kegiatan diawali dengan 
+analisis kebutuhan dan pemetaan 
+proses distribusi barang yang masih 
+dilakukan secara manual serta 
+belum terintegrasi dengan teknologi 
+digital dan AI.
+Selanjutnya dilakukan perancangan 
+arsitektur sistem smart kurir yang 
+mengintegrasikan teknologi ITS, 
+Internet of Things (IoT), dan 
+kecerdasan buatan untuk 
+mendukung navigasi, pemantauan, 
+serta pengendalian pengantaran 
+barang secara semi-otonom. Sistem 
+dirancang agar mampu 
+meningkatkan efisiensi operasional, 
+keamanan, dan akurasi layanan, 
+sekaligus menyediakan mekanisme 
+intervensi manusia pada kondisi 
+tertentu sebagai strategi mitigasi 
+risiko.
+Tahap berikutnya meliputi 
+pengembangan prototipe sistem, 
+integrasi perangkat keras dan 
+perangkat lunak, serta 
+implementasi modul monitoring dan 
+kendali berbasis platform digital. 
+Prototipe kemudian diuji coba pada 
+area terbatas untuk mengevaluasi 
+kinerja sistem dari aspek efisiensi 
+waktu, keandalan operasional, dan 
+keselamatan pengantaran.
+Hasil pengujian dianalisis sebagai 
+dasar penyempurnaan sistem dan 
+penyusunan model implementasi 
+yang siap diadopsi oleh mitra atau 
+pengguna potensial. Kegiatan 
+penelitian diakhiri dengan 
+penyusunan artikel ilmiah dan 
+rekomendasi hilirisasi sebagai 
+kontribusi nyata pemanfaatan 
+transformasi digital dan AI dalam 
+mendukung ekosistem 
+warganegara digital.
+6. ANGGARAN
+Rencana Anggaran Biaya penelitian mengacu pada PMK dan buku Panduan Penelitian dan Pengabdian 
+kepada Masyarakat yang berlaku.
+Total RAB 1 Tahun Rp 50.000.000,00
+Tahun 1 Total Rp 50.000.000,00 
+Kelompok
+Komponen
+Item
+Satuan
+Vol.
+Biaya Satuan
+Total
+Analisis Data
+Biaya analisis 
+sampel
+Evaluasi kinerja dan 
+optimasi sistem
+Unit
+1
+ 750.000
+ 750.000
+Analisis Data
+HR 
+Pengolahan dan 
+OJ
+1
+ 2.500.000
+ 2.500.000
+
+---
+Kelompok
+Komponen
+Item
+Satuan
+Vol.
+Biaya Satuan
+Total
+Sekretariat/
+Administrasi 
+Peneliti
+analisis data pengujian 
+sistem
+Bahan
+Bahan 
+Penelitian 
+(Habis Pakai)
+Bahan pendukung 
+(kabel, PCB, casing, dll)
+Unit
+1
+ 5.250.000
+ 5.250.000
+Bahan
+Bahan 
+Penelitian 
+(Habis Pakai)
+Integrasi sistem ITS, 
+IoT, dan AI sederhana
+Unit
+1
+ 3.000.000
+ 3.000.000
+Bahan
+Bahan 
+Penelitian 
+(Habis Pakai)
+Komponen mekanik 
+prototipe (rangka, roda, 
+motor)
+Unit
+1
+ 10.000.000
+ 10.000.000
+Bahan
+Bahan 
+Penelitian 
+(Habis Pakai)
+Modul IoT & 
+komunikasi
+Unit
+1
+ 1.500.000
+ 1.500.000
+Bahan
+Bahan 
+Penelitian 
+(Habis Pakai)
+Mikrokontroler/Single 
+Board (ESP32/
+Raspberry Pi)
+Unit
+1
+ 2.000.000
+ 2.000.000
+Bahan
+Bahan 
+Penelitian 
+(Habis Pakai)
+Pengembangan 
+perangkat lunak & 
+dashboard monitoring
+Unit
+1
+ 3.500.000
+ 3.500.000
+Bahan
+Bahan 
+Penelitian 
+(Habis Pakai)
+Pengujian dan kalibrasi 
+sistem
+Unit
+1
+ 2.000.000
+ 2.000.000
+Bahan
+Bahan 
+Penelitian 
+(Habis Pakai)
+Sensor navigasi (GPS, 
+Ultrasonic/LiDAR 
+sederhana)
+Unit
+1
+ 2.500.000
+ 2.500.000
+Pelaporan Hasil 
+Penelitian dan Luaran 
+Wajib
+Biaya 
+Publikasi 
+artikel di 
+Jurnal 
+Bereputasi 
+Nasional
+Publikasi artikel jurnal 
+SINTA 1–3
+Paket
+1
+ 3.500.000
+ 3.500.000
+Pengumpulan Data
+Honorarium 
+narasumber
+Konsumsi dan 
+dokumentasi kegiatan
+OJ
+1
+ 2.000.000
+ 2.000.000
+Pengumpulan Data
+Honorarium 
+narasumber
+Observasi lapangan 
+area terbatas
+OJ
+1
+ 3.000.000
+ 3.000.000
+Sewa Peralatan
+Peralatan 
+penelitian
+Sewa VPS Server 
+(Cloud Computing) 
+untuk sistem 
+monitoring & 
+pengolahan data
+Unit
+1
+ 8.500.000
+ 8.500.000
+
+---
+Isian Substansi Proposal 
+SKEMA PENELITIAN DASAR (PENELITIAN DOSEN PEMULA 
+AFFIRMASI, 
+PENELITIAN 
+DOSEN 
+PEMULA, 
+PENELITIAN 
+PASCASARJANA) 
+Pengusul hanya diperkenankan mengisi di tempat yang telah disediakan sesuai dengan 
+petunjuk pengisian dan tidak diperkenankan melakukan modifikasi template atau penghapusan di setiap bagian. 
+ 
+A. JUDUL 
+Tuliskan judul usulan penelitian maksimal 20 kata 
+[Pengembangan 
+Sistem 
+Smart 
+Kurir 
+Semi-Otonom 
+Berbasis 
+Intelligent 
+Transportation System pada Area Terbatas Dalam Mendukung  Ekosistem  
+Warganegara Digital] 
+B. RINGKASAN 
+Isian ringkasan penelitian tidak lebih dari 300 kata yang berisi urgensi, tujuan, metode, 
+dan luaran yang ditargetkan 
+[Kegiatan penelitian ini diawali dengan analisis kebutuhan dan permasalahan 
+sistem distribusi barang pada area terbatas sebagai bagian dari proses hilirisasi 
+layanan berbasis teknologi digital. Tahap ini mencakup identifikasi alur 
+pengantaran, aktor yang terlibat, potensi pemanfaatan kecerdasan buatan, serta 
+peluang integrasi sistem ke dalam ekosistem digital yang mendukung 
+warganegara digital. Selanjutnya dilakukan perancangan arsitektur Sistem Smart 
+Kurir Semi-Otonom berbasis Intelligent Transportation System (ITS) yang 
+mengintegrasikan perangkat keras, perangkat lunak, serta teknologi Internet of 
+Things (IoT) dan kecerdasan buatan. Pada tahap ini dirancang mekanisme 
+navigasi semi-otonom, sistem pemantauan pergerakan kurir, serta kontrol 
+berbasis web dan/atau aplikasi mobile sebagai bentuk transformasi digital yang 
+mendukung hilirisasi teknologi. Tahap berikutnya adalah pengembangan dan 
+implementasi prototipe sistem, meliputi pembangunan modul pengendalian 
+kurir, integrasi sensor dan sistem pelacakan, serta pengembangan dashboard 
+monitoring untuk pengelolaan operasional. Sistem dirancang agar dapat 
+berfungsi sebagai enabler hilirisasi layanan logistik cerdas yang siap diterapkan 
+pada lingkungan nyata berskala terbatas. Kegiatan penelitian diakhiri dengan 
+pengujian dan evaluasi kinerja sistem melalui uji fungsional, uji efisiensi waktu 
+pengantaran, dan uji keandalan sistem. Hasil evaluasi digunakan untuk 
+penyempurnaan prototipe serta penyusunan model implementasi dan 
+rekomendasi pengembangan lanjutan yang berorientasi pada penerapan 
+industri dan komersialisasi di masa mendatang.] 
+C. KATA KUNCI 
+Isian 5 kata kunci yang dipisahkan dengan tanda titik koma (;) 
+[Smart Kurir Semi-Otonom; Intelligent Transportation System; Transformasi 
+Digital; Kecerdasan Buatan; Hilirisasi Teknologi] 
+D. PENDAHULUAN 
+Pendahuluan penelitian tidak lebih dari 1000 kata yang terdiri dari: 
+• Latar belakang dan rumusan permasalahan yang akan diteliti 
+• Pendekatan pemecahan masalah 
+• State of the art dan kebaruan 
+• Peta jalan (road map) penelitian 5 tahun 
+Sitasi disusun dan ditulis berdasarkan sistem nomor sesuai dengan urutan pengutipan. 
+D.1. LATAR BELAKANG DAN RUMUSAN MASALAH 
+Tuliskan latar belakang penelitian dan rumusan permasalahan yang akan diteliti, serta 
+urgensi dari dilakukannya penelitian ini 
+
+---
+[Perkembangan teknologi digital dan kecerdasan buatan telah mendorong 
+percepatan transformasi berbagai sektor layanan, termasuk bidang logistik dan 
+distribusi barang. Dalam konteks penguatan ekosistem warganegara digital, 
+kebutuhan akan layanan pengantaran yang efisien, aman, dan terintegrasi secara 
+digital menjadi semakin penting. Namun, pada area terbatas seperti kampus, 
+kawasan perumahan tertutup, kawasan industri, dan area publik terkontrol, sistem 
+pengantaran barang masih didominasi oleh metode konvensional yang 
+bergantung pada tenaga manusia, memiliki keterbatasan pemantauan, serta 
+kurang optimal dari sisi efisiensi dan keamanan.  Di sisi lain, konsep Intelligent 
+Transportation System (ITS) yang mengintegrasikan teknologi Internet of Things 
+(IoT), sensor, sistem kendali, dan kecerdasan buatan telah banyak diterapkan 
+pada skala transportasi makro. Sayangnya, pemanfaatan ITS dan AI sebagai 
+enabler transformasi digital dan hilirisasi layanan logistik skala mikro masih relatif 
+terbatas. Padahal, area terbatas merupakan lingkungan yang ideal sebagai 
+tempat uji coba dan implementasi awal teknologi cerdas sebelum diterapkan 
+secara lebih luas. Urgensi penelitian ini terletak pada kebutuhan untuk 
+menghadirkan solusi logistik digital yang realistis, 
+adaptif, dan siap 
+diimplementasikan. 
+Pendekatan 
+semi-otonom 
+dipilih 
+karena 
+mampu 
+menjembatani kesenjangan antara teknologi otonom penuh yang masih memiliki 
+tantangan teknis dan regulasi, dengan kebutuhan layanan nyata yang menuntut 
+aspek keamanan dan keandalan operasional. Dengan tetap melibatkan peran 
+manusia sebagai pengendali pada kondisi tertentu, sistem semi-otonom dinilai 
+lebih mudah diterima dan diadopsi oleh pengguna. 
+Berdasarkan latar belakang tersebut, rumusan permasalahan dalam penelitian ini 
+adalah: 
+1. Bagaimana merancang sistem Smart Kurir Semi-Otonom berbasis 
+Intelligent Transportation System yang sesuai untuk area terbatas? 
+2. Bagaimana mengintegrasikan teknologi ITS, IoT, dan kecerdasan buatan 
+untuk meningkatkan efisiensi, keamanan, dan transparansi layanan 
+pengantaran? 
+3. Bagaimana model sistem smart kurir yang dikembangkan dapat berfungsi 
+sebagai enabler hilirisasi layanan logistik digital dalam mendukung 
+ekosistem warganegara digital? 
+Penelitian ini diharapkan mampu menjawab permasalahan tersebut sekaligus 
+memberikan kontribusi nyata dalam pengembangan dan hilirisasi teknologi 
+logistik cerdas berbasis transformasi digital.] 
+D.2. PENDEKATAN PEMECAHAN MASALAH 
+Tuliskan pendekatan dan strategi pemecahan masalah yang telah dirumuskan 
+[Pendekatan pemecahan masalah dalam penelitian ini dirancang secara 
+sistematis dengan mengombinasikan pendekatan rekayasa sistem dan 
+transformasi digital berbasis Intelligent Transportation System (ITS). Strategi 
+utama yang digunakan adalah metode Research and Development (R&D) dengan 
+pendekatan prototyping, yang memungkinkan pengembangan solusi secara 
+bertahap, adaptif, dan berorientasi pada kebutuhan pengguna.Tahap awal 
+dilakukan melalui analisis kebutuhan dan pemetaan permasalahan layanan 
+pengantaran pada area terbatas. Pada tahap ini dilakukan identifikasi alur proses 
+distribusi, aktor yang terlibat, kondisi lingkungan operasional, serta potensi 
+pemanfaatan teknologi ITS, Internet of Things (IoT), dan kecerdasan buatan. Hasil 
+analisis ini menjadi dasar dalam perumusan spesifikasi sistem dan indikator 
+kinerja yang akan dicapai.Tahap selanjutnya adalah perancangan arsitektur 
+Sistem Smart Kurir Semi-Otonom yang mengintegrasikan komponen perangkat 
+
+---
+keras dan perangkat lunak. Sistem dirancang dengan konsep semi-otonom, yaitu 
+kurir pintar mampu melakukan navigasi dan pengantaran secara mandiri pada 
+kondisi normal, namun tetap menyediakan mekanisme kendali dan intervensi 
+manusia untuk menjamin keamanan dan keandalan operasional. Pendekatan ini 
+dipilih sebagai strategi mitigasi risiko sekaligus meningkatkan kesiapan adopsi 
+teknologi. Pada tahap pengembangan, dilakukan implementasi prototipe sistem 
+yang mencakup modul navigasi berbasis ITS, integrasi sensor dan sistem 
+pelacakan, serta pengembangan platform monitoring berbasis web atau aplikasi 
+mobile. Pemanfaatan kecerdasan buatan difokuskan pada optimasi rute, analisis 
+data operasional, dan deteksi kondisi lingkungan secara terbatas sesuai 
+kebutuhan sistem. Tahap akhir dilakukan melalui pengujian dan evaluasi kinerja 
+sistem, meliputi uji fungsional, uji efisiensi waktu pengantaran, dan uji keandalan 
+sistem pada area terbatas. Hasil evaluasi digunakan untuk penyempurnaan 
+prototipe dan penyusunan model implementasi sebagai dasar hilirisasi layanan 
+logistik digital yang mendukung ekosistem warganegara digital.] 
+D.3. STATE OF THE ART DAN KEBARUAN 
+Tuliskan keunggulan dari pemecahan masalah yang ditawarkan pengusul dibandingkan 
+dengan penelitian pengusul sebelumnya atau peneliti lainnya dalam konteks 
+permasalahan yang sama, serta kebaruan usulan dari aspek pendekatan, metode, dsb 
+[Penelitian terkait sistem pengantaran cerdas dan kurir otonom telah banyak 
+dilakukan oleh berbagai peneliti, baik pada skala nasional maupun internasional. 
+Sebagian besar penelitian tersebut berfokus pada pengembangan robot 
+pengantar atau kendaraan otonom penuh yang beroperasi pada lingkungan 
+sangat terkontrol atau membutuhkan infrastruktur khusus, seperti peta presisi 
+tinggi dan sensor kompleks. Pendekatan ini umumnya masih menghadapi 
+kendala biaya, kompleksitas implementasi, serta keterbatasan kesiapan regulasi 
+dan penerimaan pengguna. Penelitian lain mengkaji penerapan Intelligent 
+Transportation System (ITS) dan kecerdasan buatan dalam konteks transportasi 
+dan logistik skala makro, seperti optimasi lalu lintas perkotaan, manajemen 
+armada, dan rantai pasok. Meskipun menunjukkan hasil yang signifikan, 
+pendekatan tersebut belum secara spesifik menyasar kebutuhan distribusi 
+barang skala mikro pada area terbatas, serta belum menempatkan transformasi 
+digital dan AI sebagai enabler hilirisasi layanan yang siap diadopsi oleh 
+komunitas atau institusi lokal. Beberapa studi juga telah mengintegrasikan 
+Internet of Things (IoT) dan sistem monitoring berbasis web atau mobile dalam 
+layanan logistik. Namun, sistem yang dikembangkan umumnya masih bersifat 
+monitoring pasif, belum mengombinasikan mekanisme pengendalian semi-
+otonom yang adaptif dan aman, serta belum mengusung model implementasi 
+yang berorientasi pada ekosistem warganegara digital. Keunggulan pemecahan 
+masalah yang ditawarkan dalam penelitian ini dibandingkan penelitian 
+sebelumnya terletak pada pendekatan semi-otonom yang lebih realistis dan 
+aplikatif. Sistem yang dikembangkan tidak hanya menekankan aspek teknologi, 
+tetapi juga mempertimbangkan kesiapan adopsi, keamanan operasional, dan 
+potensi hilirisasi. Integrasi ITS, IoT, dan kecerdasan buatan dilakukan secara 
+selektif dan kontekstual sesuai kebutuhan area terbatas, sehingga sistem lebih 
+efisien dan mudah diimplementasikan. 
+Kebaruan (novelty) penelitian ini meliputi: 
+1. Pengembangan sistem smart kurir semi-otonom berbasis ITS sebagai 
+alternatif antara sistem manual dan otonom penuh. 
+2. Pendekatan pemanfaatan AI sebagai pendukung pengambilan keputusan 
+operasional, bukan sekadar otomatisasi penuh. 
+
+---
+3. Integrasi sistem pengantaran dengan platform digital untuk mendukung 
+ekosistem warganegara digital. 
+4. Penyusunan model arsitektur dan implementasi yang berorientasi pada 
+hilirisasi layanan logistik cerdas pada area terbatas. 
+Dengan demikian, penelitian ini tidak hanya memperkaya kajian akademik, tetapi 
+juga menawarkan solusi praktis dan siap diimplementasikan yang memiliki nilai 
+tambah dibandingkan penelitian sejenis.] 
+D.4. PETA JALAN PENELITIAN 
+Tuliskan peta jalan penelitian dari tahapan yang telah dicapai, tahapan yang akan 
+dilakukan selama jangka waktu penelitian, dan tahapan yang direncanakan. 
+[Tahun 1 – Fondasi Konseptual dan Desain Sistem 
+Fokus pada studi literatur dan analisis kebutuhan sistem smart kurir pada area 
+terbatas. Kegiatan meliputi pemetaan proses bisnis pengantaran, identifikasi 
+teknologi Intelligent Transportation System (ITS), IoT, dan kecerdasan buatan yang 
+relevan, serta perancangan arsitektur sistem smart kurir semi-otonom. 
+Luaran: desain arsitektur sistem, spesifikasi teknis, dan artikel konseptual. 
+Tahun 2 – Pengembangan Prototipe Sistem 
+Dilakukan pengembangan prototipe smart kurir semi-otonom yang mencakup 
+integrasi perangkat keras, modul navigasi berbasis ITS, sensor, serta sistem 
+monitoring berbasis web atau mobile. Sistem dikembangkan untuk dapat 
+beroperasi pada area terbatas dengan mekanisme kendali semi-otonom. 
+Luaran: prototipe sistem dan artikel hasil pengembangan. 
+Tahun 3 – Integrasi AI dan Pengujian Lanjutan 
+Fokus pada integrasi kecerdasan buatan untuk optimasi rute, analisis data 
+operasional, dan peningkatan efisiensi sistem. Pengujian lanjutan dilakukan pada 
+skenario operasional yang lebih kompleks untuk menilai keandalan, keamanan, 
+dan kinerja sistem. 
+Luaran: sistem yang disempurnakan dan artikel ilmiah terindeks SINTA. 
+Tahun 4 – Implementasi dan Hilirisasi Awal 
+Dilakukan implementasi sistem pada lingkungan nyata (pilot project) seperti 
+kampus atau kawasan tertutup. Evaluasi kesiapan hilirisasi dilakukan melalui 
+analisis manfaat, tingkat adopsi pengguna, serta potensi pengembangan layanan 
+berbasis ekosistem warganegara digital. 
+Luaran: laporan implementasi, model penerapan, dan rekomendasi hilirisasi. 
+Tahun 5 – Standarisasi dan Komersialisasi 
+Fokus pada penyusunan model bisnis, standarisasi sistem, dan penguatan kerja 
+sama dengan mitra industri atau institusi. Diseminasi hasil penelitian dilakukan 
+melalui publikasi ilmiah, hak kekayaan intelektual (HKI), serta pengembangan 
+produk siap terapan. 
+Luaran: model bisnis, HKI/produk inovasi, dan publikasi ilmiah bereputasi.] 
+E. METODE 
+Isian metode atau cara untuk mencapai tujuan yang telah ditetapkan tidak lebih dari 1000 
+kata. Pada bagian metoda wajib dilengkapi dengan: 
+• Diagram alir penelitian yang menggambarkan apa yang sudah dilaksanakan dan 
+yang akan dikerjakan selama waktu yang diusulkan. Format diagram alir dapat berupa 
+file JPG/PNG.  
+• Metode penelitian harus memuat, sekurang-kurangnya proses, luaran, indikator 
+capaian yang ditargetkan, serta anggota tim/mitra yang bertanggung jawab pada 
+setiap tahapan penelitian. 
+• Metode penelitian harus sejalan dengen Rencana Anggaran Biaya (RAB) 
+
+---
+[Penelitian ini menggunakan metode Research and Development (R&D) dengan 
+pendekatan prototyping, yang bertujuan untuk menghasilkan solusi teknologi 
+berupa Sistem Smart Kurir Semi-Otonom Berbasis Intelligent Transportation 
+System (ITS) yang siap diuji dan dihilirisasi pada area terbatas. Metode ini dipilih 
+karena memungkinkan pengembangan sistem secara bertahap, adaptif terhadap 
+kebutuhan pengguna, serta berorientasi pada luaran terapan. 
+Tahapan Penelitian 
+Penelitian dilaksanakan melalui beberapa tahapan utama sebagai berikut: 
+ 
+ 
+
+---
+Luaran: sistem final dan artikel ilmiah SINTA 1–4. 
+Indikator capaian: publikasi dan kesiapan hilirisasi awal. 
+No Tahapan 
+Penelitian 
+Proses/Kegiatan 
+Utama 
+Luaran yang 
+Dihasilkan 
+Indikator 
+Capaian 
+Penanggung 
+Jawab 
+1 
+Studi Literatur & 
+Analisis 
+Kebutuhan 
+Studi pustaka ITS, 
+AI, IoT, logistik 
+cerdas; 
+identifikasi 
+permasalahan 
+dan kebutuhan 
+sistem pada area 
+terbatas 
+Dokumen 
+analisis 
+kebutuhan dan 
+spesifikasi awal 
+sistem 
+Tersusunnya 
+kebutuhan 
+fungsional dan 
+non-fungsional 
+sistem 
+Ketua 
+Peneliti 
+2 
+Perancangan 
+Arsitektur 
+Sistem 
+Perancangan 
+arsitektur smart 
+kurir semi-
+otonom berbasis 
+ITS (perangkat 
+keras, perangkat 
+lunak, dan alur 
+sistem) 
+Desain 
+arsitektur 
+sistem dan 
+diagram 
+integrasi 
+Rancangan 
+sistem 
+tervalidasi 
+secara 
+konseptual 
+Ketua 
+Peneliti, 
+Anggota 
+Tim 
+3 
+Pengembangan 
+Prototipe Sistem 
+Implementasi 
+modul navigasi, 
+integrasi sensor 
+dan IoT, 
+pengembangan 
+sistem kontrol 
+semi-otonom dan 
+dashboard 
+monitoring 
+Prototipe sistem 
+smart kurir 
+semi-otonom 
+Sistem dapat 
+berjalan sesuai 
+spesifikasi dasar 
+Anggota 
+Tim Peneliti 
+4 
+Integrasi & 
+Pengujian 
+Sistem 
+Uji fungsional, uji 
+efisiensi waktu 
+pengantaran, dan 
+uji keandalan 
+sistem pada area 
+terbatas 
+Laporan hasil 
+pengujian 
+sistem 
+Peningkatan 
+efisiensi dan 
+keandalan 
+sistem 
+Tim Peneliti, 
+Mitra (jika 
+ada) 
+5 
+Evaluasi & 
+Penyempurnaan 
+Analisis hasil 
+pengujian dan 
+perbaikan sistem 
+berdasarkan 
+temuan lapangan 
+Sistem final 
+yang 
+disempurnakan 
+Sistem stabil dan 
+siap digunakan 
+Ketua 
+Peneliti 
+6 
+Publikasi & 
+Diseminasi 
+Penyusunan 
+artikel ilmiah dan 
+dokumentasi 
+teknis; 
+penyampaian 
+rekomendasi 
+hilirisasi 
+Artikel jurnal 
+nasional 
+terakreditasi 
+SINTA 1–4 dan 
+dokumentasi 
+teknis 
+Artikel 
+tersubmit/terbit 
+dan luaran 
+terdokumentasi 
+Ketua 
+Peneliti, 
+Anggota 
+Tim 
+ 
+Kesesuaian dengan RAB 
+Setiap tahapan penelitian disusun sejalan dengan Rencana Anggaran Biaya 
+(RAB), di mana alokasi dana digunakan untuk kebutuhan studi literatur, 
+pengadaan dan integrasi perangkat, pengembangan perangkat lunak, pengujian 
+sistem, serta publikasi ilmiah.] 
+F. HASIL YANG DIHARAPKAN 
+Jelaskan hasil yang diharapkan atau luaran yang dijanjikan dari penelitian 
+
+---
+[Penelitian ini diharapkan menghasilkan luaran yang bersifat ilmiah, teknis, dan 
+terapan sebagai bentuk kontribusi nyata terhadap pengembangan dan hilirisasi 
+teknologi digital di bidang layanan logistik cerdas. Hasil yang diharapkan dari 
+penelitian ini meliputi: 
+Prototipe Sistem Smart Kurir Semi-Otonom Berbasis Intelligent Transportation 
+System (ITS) 
+Terwujudnya prototipe sistem smart kurir semi-otonom yang mampu melakukan 
+pengantaran barang pada area terbatas secara efisien dan aman. Sistem ini 
+terintegrasi dengan teknologi ITS, Internet of Things (IoT), serta mekanisme 
+kendali semi-otonom yang memungkinkan intervensi manusia pada kondisi 
+tertentu. Berikut ini adalah gambar contoh prototype nya. 
+ 
+Model Arsitektur dan Implementasi Sistem 
+Dihasilkannya model arsitektur 
+sistem smart kurir semi-otonom yang 
+terdokumentasi dengan baik, mencakup desain perangkat keras, perangkat 
+lunak, dan alur integrasi sistem. Model ini diharapkan dapat menjadi referensi 
+bagi pengembangan sistem serupa pada lingkungan atau kawasan lain. 
+Peningkatan Efisiensi dan Transparansi Layanan Pengantaran 
+Sistem yang dikembangkan diharapkan mampu meningkatkan efisiensi waktu 
+pengantaran, keandalan operasional, serta transparansi layanan melalui 
+
+---
+pemantauan dan pelaporan berbasis digital sebagai bagian dari ekosistem 
+warganegara digital. 
+Publikasi Ilmiah Bereputasi Nasional 
+Tersusunnya dan terpublikasinya artikel ilmiah pada jurnal nasional terakreditasi 
+SINTA 1–4 yang memuat hasil pengembangan, pengujian, dan evaluasi sistem 
+smart kurir semi-otonom. 
+Dokumentasi Teknis dan Rekomendasi Hilirisasi 
+Tersusunnya dokumentasi teknis sistem serta rekomendasi implementasi dan 
+pengembangan lanjutan sebagai dasar hilirisasi layanan logistik digital pada area 
+terbatas, termasuk peluang kerja sama dengan mitra institusi atau industri. 
+Dengan tercapainya hasil-hasil tersebut, penelitian ini diharapkan mampu 
+memberikan kontribusi terhadap penguatan transformasi digital, pemanfaatan 
+kecerdasan buatan, dan pengembangan ekosistem warganegara digital yang 
+berkelanjutan.] 
+G. JADWAL PENELITIAN 
+Jadwal penelitian disusun berdasarkan pelaksanaan penelitian, harap disesuaikan 
+berdasarkan lama tahun pelaksanaan penelitian 
+ 
+[Tahun ke-1 
+No 
+Nama Kegiatan 
+Bulan 
+1 
+2 
+3 
+4 
+5 
+6 
+7 
+8 
+9 
+10 
+11 
+12 
+1 
+Studi literatur & analisis 
+kebutuhan sistem 
+✔️ 
+✔️ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2 
+Perancangan arsitektur 
+sistem smart kurir 
+ 
+✔️ 
+✔️ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+3 
+Pengembangan 
+prototipe 
+perangkat 
+keras & lunak 
+ 
+ 
+✔️ 
+✔️ 
+✔️ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+4 
+Integrasi 
+sistem 
+& 
+pengujian fungsional 
+ 
+ 
+ 
+✔️ 
+✔️ 
+✔️ 
+ 
+ 
+ 
+ 
+ 
+ 
+5 
+Pengujian 
+kinerja 
+& 
+evaluasi sistem 
+ 
+ 
+ 
+ 
+✔️ 
+✔️ 
+✔️ 
+ 
+ 
+ 
+ 
+ 
+6 
+Penyempurnaan 
+sistem & dokumentasi 
+teknis 
+ 
+ 
+ 
+ 
+ 
+ 
+✔️ 
+✔️ 
+✔️ 
+ 
+ 
+ 
+7 
+Penyusunan 
+artikel 
+ilmiah 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+✔️ 
+✔️ 
+✔️ 
+ 
+ 
+8 
+Submit & revisi artikel 
+jurnal 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+✔️ 
+✔️ 
+ 
+9 
+Pelaporan 
+akhir 
+& 
+diseminasi hasil 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+✔️ 
+✔️ 
+dst. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Tahun ke-n 
+No 
+Nama Kegiatan 
+Bulan 
+1 
+2 
+3 
+4 
+5 
+6 
+7 
+8 
+9 
+10 
+11 
+12 
+1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+dst. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+] 
+H. DAFTAR PUSTAKA 
+Sitasi disusun dan ditulis berdasarkan sistem nomor sesuai dengan urutan pengutipan. 
+Hanya pustaka yang disitasi pada usulan penelitian yang dicantumkan dalam Daftar 
+Pustaka. 
+
+---
+[[1] Agung Syaputra & Tata Sutabri. Perancangan Sistem Monitoring Barang 
+Logistik Berbasis IoT. Switch: Jurnal Sains dan Teknologi Informasi, 2(6), 102–111, 
+2024. DOI:10.62951/switch.v2i6.288 — penelitian IoT untuk monitoring logistik.  
+journal.aptii.or.id 
+[2] Ghifari Munawar. Sistem Monitoring Kendaraan Logistik Secara Real-Time 
+Berbasis Internet of Things (IoT). Indonesian Journal of Computer Science and 
+Engineering, Vol.1 No.02, Nov 2024 — implementasi real-time tracking berbasis 
+IoT. rumah-jurnal.com 
+[3] H. Rismanto & L. Judijanto. Dynamic Routing in Urban Logistics: A 
+Comprehensive Review of AI, Real-Time Data, and Sustainability Impacts. Sinergi 
+International Journal of Logistics, 3(2), 68–79, 2025 — review AI dan data real-time 
+untuk routing logistik. Sinergi International Journal 
+[4] H. Hanafiah, M. E. Ilham & L. Liswandi. Smart City Logistics Development 
+Through Multimodal Strategy, Logistic Hub and Digitalization. Jurnal Teknologi 
+Transportasi dan Logistik, 6(1), 39–46, 2025 — digitalisasi dan strategi dalam 
+logistik perkotaan. jurnal.poltradabali.ac.id 
+[5] Iqtiar Md Siddique et al. Deployment of Advanced and Intelligent Logistics 
+Vehicles with Enhanced Tracking and Security Features. Journal of IoT and 
+Machine Learning, 1(1), 22–29, 2024 — kendaraan logistik cerdas dengan fitur 
+tracking & security. qtanalytics.in 
+[6] Blockchain, IoT and AI in logistics and transportation: A systematic review. 
+Transport Economics and Management, Vol.2, 275–285, 2024 — tinjauan integrasi 
+blockchain, IoT & AI di transportasi/logistik.] 
+ 
+
+---
+PERSETUJUAN PENGUSUL
+Tanggal Pengiriman
+Tanggal Persetujuan
+Nama Pimpinan 
+Pemberi Persetujuan
+Sebutan Jabatan Unit
+Nama Unit Lembaga 
+Pengusul
+22/12/2025 16:48
+24/12/2025 08:04
+DEDIH
+Koordinator Penelitian
+Universitas Horizon 
+Indonesia
+Disetujui LPPM : 
+Komponen Administrasi
+Kesesuaian
+Kesesuaian Isi Per Bagian
+Sesuai
+Jumlah Kata Per Bagian
+Sesuai
+Model Penulisan Sitasi dan Penulisan Daftar Pustaka
+Sesuai
+Komentar: sudah dilakukan pengecekan dan siap untuk  diajukan proses berikutnya
