@@ -31,6 +31,13 @@ class PengaturanController extends Controller
             'warna_sekunder' => 'required|string|max:20',
             'warna_aksen' => 'required|string|max:20',
             'warna_sidebar' => 'required|string|max:20',
+            'mail_host' => 'nullable|string|max:150',
+            'mail_port' => 'nullable|integer|min:1|max:65535',
+            'mail_username' => 'nullable|string|max:150',
+            'mail_password' => 'nullable|string|max:255',
+            'mail_encryption' => 'nullable|string|max:20',
+            'mail_from_address' => 'nullable|email|max:150',
+            'mail_from_name' => 'nullable|string|max:150',
         ]);
 
         $pengaturan = Pengaturan::first();

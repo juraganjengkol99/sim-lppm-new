@@ -106,7 +106,7 @@ class DatabaseSeeder extends Seeder
                 'username' => 'siti.rahayu',
                 'email' => 'siti.rahayu@horizon.ac.id',
                 'password_hash' => $password,
-                'role' => 'REVIEWER',
+                'role' => 'DOSEN',
                 'id_dosen' => 2, 'id_mahasiswa' => null, 'id_unit' => 7,
                 'nama_lengkap' => 'Siti Rahayu, S.T., M.T.',
                 'no_hp' => '082345678901',

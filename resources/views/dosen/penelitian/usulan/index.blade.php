@@ -76,7 +76,12 @@
                             <td>
                                 <div class="fw-bold" style="color:#334155;">{{ Str::limit($prop->judul, 60) }}</div>
                                 <div class="text-muted" style="font-size:.75rem;">
-                                    <i class="bi bi-person me-1"></i>Sebagai Ketua
+                                    <i class="bi bi-person me-1"></i>
+                                    @if($prop->id_ketua == Auth::user()->id_dosen)
+                                        Sebagai Ketua
+                                    @else
+                                        Sebagai Anggota
+                                    @endif
                                 </div>
                             </td>
                             <td>
@@ -98,15 +103,17 @@
                                 @if($prop->status == 'DRAFT' || $prop->status == 'DIKEMBALIKAN')
                                     <div class="d-flex justify-content-end gap-1">
                                         <a href="{{ route('dosen.penelitian.usulan.edit', $prop->id_proposal) }}" class="btn btn-sm btn-outline-primary" style="border-radius:6px;" title="Lanjutkan Pengisian">
-                                            <i class="bi bi-pencil-square me-1"></i> Edit Borang
+                                            <i class="bi bi-pencil-square me-1"></i> Edit Usulan
                                         </a>
-                                        <form action="{{ route('dosen.penelitian.usulan.destroy', $prop->id_proposal) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus proposal ini?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger" style="border-radius:6px;" title="Hapus DRAFT">
-                                                <i class="bi bi-trash"></i>
-                                            </button>
-                                        </form>
+                                        @if($prop->id_ketua == Auth::user()->id_dosen)
+                                            <form action="{{ route('dosen.penelitian.usulan.destroy', $prop->id_proposal) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus proposal ini?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" style="border-radius:6px;" title="Hapus DRAFT">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        @endif
                                     </div>
                                 @else
                                     <a href="{{ route('dosen.penelitian.usulan.show', $prop->id_proposal) }}" class="btn btn-sm btn-outline-secondary" style="border-radius:6px;" title="Lihat Detail">

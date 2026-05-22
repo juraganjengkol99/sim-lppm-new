@@ -18,9 +18,15 @@ class PelaksanaanController extends Controller
 
     public function index()
     {
-        // Hanya tampilkan proposal milik Dosen yang statusnya DISETUJUI
+        $id_dosen = Auth::user()->id_dosen;
+        // Tampilkan proposal milik Dosen (sebagai ketua atau anggota) yang statusnya DISETUJUI
         $proposals = ProposalPenelitian::with(['skema', 'tahunAnggaran'])
-            ->where('id_ketua', Auth::user()->id_dosen)
+            ->where(function ($q) use ($id_dosen) {
+                $q->where('id_ketua', $id_dosen)
+                  ->orWhereHas('anggotaDosen', function ($q2) use ($id_dosen) {
+                      $q2->where('id_dosen', $id_dosen);
+                  });
+            })
             ->where('status', 'DISETUJUI')
             ->whereHas('skema', function ($q) {
                 $q->where('jenis_skema', 'PENELITIAN');
@@ -38,8 +44,9 @@ class PelaksanaanController extends Controller
                 $q->where('jenis_skema', 'PENELITIAN');
             })->findOrFail($id_proposal);
 
-        // Pastikan milik dosen yang login
-        if ($proposal->id_ketua != Auth::user()->id_dosen) {
+        // Pastikan milik dosen yang login (sebagai ketua atau anggota)
+        $isKetuaOrAnggota = $proposal->id_ketua == Auth::user()->id_dosen || $proposal->anggotaDosen()->where('id_dosen', Auth::user()->id_dosen)->exists();
+        if (!$isKetuaOrAnggota) {
             abort(403, 'Akses ditolak.');
         }
 
@@ -64,8 +71,9 @@ class PelaksanaanController extends Controller
             $q->where('jenis_skema', 'PENELITIAN');
         })->findOrFail($id_proposal);
         
-        // Verifikasi kepemilikan
-        if ($proposal->id_ketua != Auth::user()->id_dosen) {
+        // Verifikasi kepemilikan (sebagai ketua atau anggota)
+        $isKetuaOrAnggota = $proposal->id_ketua == Auth::user()->id_dosen || $proposal->anggotaDosen()->where('id_dosen', Auth::user()->id_dosen)->exists();
+        if (!$isKetuaOrAnggota) {
             abort(403, 'Akses ditolak.');
         }
 
@@ -102,7 +110,8 @@ class PelaksanaanController extends Controller
             $q->where('jenis_skema', 'PENELITIAN');
         })->findOrFail($id_proposal);
 
-        if ($proposal->id_ketua != Auth::user()->id_dosen) {
+        $isKetuaOrAnggota = $proposal->id_ketua == Auth::user()->id_dosen || $proposal->anggotaDosen()->where('id_dosen', Auth::user()->id_dosen)->exists();
+        if (!$isKetuaOrAnggota) {
             abort(403, 'Akses ditolak.');
         }
 
@@ -128,7 +137,8 @@ class PelaksanaanController extends Controller
                 $q->where('jenis_skema', 'PENELITIAN');
             })->findOrFail($id_proposal);
 
-        if ($proposal->id_ketua != Auth::user()->id_dosen) {
+        $isKetuaOrAnggota = $proposal->id_ketua == Auth::user()->id_dosen || $proposal->anggotaDosen()->where('id_dosen', Auth::user()->id_dosen)->exists();
+        if (!$isKetuaOrAnggota) {
             abort(403, 'Akses ditolak.');
         }
 
@@ -146,7 +156,8 @@ class PelaksanaanController extends Controller
             $q->where('jenis_skema', 'PENELITIAN');
         })->findOrFail($id_proposal);
         
-        if ($proposal->id_ketua != Auth::user()->id_dosen) {
+        $isKetuaOrAnggota = $proposal->id_ketua == Auth::user()->id_dosen || $proposal->anggotaDosen()->where('id_dosen', Auth::user()->id_dosen)->exists();
+        if (!$isKetuaOrAnggota) {
             abort(403, 'Akses ditolak.');
         }
 
@@ -248,8 +259,14 @@ class PelaksanaanController extends Controller
 
     public function indexPengabdian()
     {
+        $id_dosen = Auth::user()->id_dosen;
         $proposals = ProposalPenelitian::with(['skema', 'tahunAnggaran'])
-            ->where('id_ketua', Auth::user()->id_dosen)
+            ->where(function ($q) use ($id_dosen) {
+                $q->where('id_ketua', $id_dosen)
+                  ->orWhereHas('anggotaDosen', function ($q2) use ($id_dosen) {
+                      $q2->where('id_dosen', $id_dosen);
+                  });
+            })
             ->where('status', 'DISETUJUI')
             ->whereHas('skema', function ($q) {
                 $q->where('jenis_skema', 'PENGABDIAN');
@@ -267,7 +284,8 @@ class PelaksanaanController extends Controller
                 $q->where('jenis_skema', 'PENGABDIAN');
             })->findOrFail($id_proposal);
 
-        if ($proposal->id_ketua != Auth::user()->id_dosen) {
+        $isKetuaOrAnggota = $proposal->id_ketua == Auth::user()->id_dosen || $proposal->anggotaDosen()->where('id_dosen', Auth::user()->id_dosen)->exists();
+        if (!$isKetuaOrAnggota) {
             abort(403, 'Akses ditolak.');
         }
 
@@ -292,7 +310,8 @@ class PelaksanaanController extends Controller
             $q->where('jenis_skema', 'PENGABDIAN');
         })->findOrFail($id_proposal);
         
-        if ($proposal->id_ketua != Auth::user()->id_dosen) {
+        $isKetuaOrAnggota = $proposal->id_ketua == Auth::user()->id_dosen || $proposal->anggotaDosen()->where('id_dosen', Auth::user()->id_dosen)->exists();
+        if (!$isKetuaOrAnggota) {
             abort(403, 'Akses ditolak.');
         }
 
@@ -328,7 +347,8 @@ class PelaksanaanController extends Controller
             $q->where('jenis_skema', 'PENGABDIAN');
         })->findOrFail($id_proposal);
 
-        if ($proposal->id_ketua != Auth::user()->id_dosen) {
+        $isKetuaOrAnggota = $proposal->id_ketua == Auth::user()->id_dosen || $proposal->anggotaDosen()->where('id_dosen', Auth::user()->id_dosen)->exists();
+        if (!$isKetuaOrAnggota) {
             abort(403, 'Akses ditolak.');
         }
 
@@ -353,7 +373,8 @@ class PelaksanaanController extends Controller
                 $q->where('jenis_skema', 'PENGABDIAN');
             })->findOrFail($id_proposal);
 
-        if ($proposal->id_ketua != Auth::user()->id_dosen) {
+        $isKetuaOrAnggota = $proposal->id_ketua == Auth::user()->id_dosen || $proposal->anggotaDosen()->where('id_dosen', Auth::user()->id_dosen)->exists();
+        if (!$isKetuaOrAnggota) {
             abort(403, 'Akses ditolak.');
         }
 
@@ -370,7 +391,8 @@ class PelaksanaanController extends Controller
             $q->where('jenis_skema', 'PENGABDIAN');
         })->findOrFail($id_proposal);
         
-        if ($proposal->id_ketua != Auth::user()->id_dosen) {
+        $isKetuaOrAnggota = $proposal->id_ketua == Auth::user()->id_dosen || $proposal->anggotaDosen()->where('id_dosen', Auth::user()->id_dosen)->exists();
+        if (!$isKetuaOrAnggota) {
             abort(403, 'Akses ditolak.');
         }
 

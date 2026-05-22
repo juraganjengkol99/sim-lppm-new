@@ -16,6 +16,7 @@ class Mahasiswa extends Model
         'nim',
         'nama_lengkap',
         'id_unit',
+        'jenis_kelamin',
         'tahun_angkatan',
         'email',
         'no_hp',

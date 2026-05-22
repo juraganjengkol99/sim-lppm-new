@@ -23,7 +23,8 @@ class ProposalTabController extends Controller
         $proposal = ProposalPenelitian::whereHas('skema', function ($q) {
             $q->where('jenis_skema', 'PENELITIAN');
         })->findOrFail($id_proposal);
-        if ($proposal->id_ketua != Auth::user()->id_dosen) {
+        $isKetuaOrAnggota = $proposal->id_ketua == Auth::user()->id_dosen || $proposal->anggotaDosen()->where('id_dosen', Auth::user()->id_dosen)->exists();
+        if (!$isKetuaOrAnggota) {
             abort(403, 'Unauthorized');
         }
         if ($proposal->status != 'DRAFT' && $proposal->status != 'DIKEMBALIKAN') {

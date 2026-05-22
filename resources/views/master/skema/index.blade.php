@@ -17,10 +17,15 @@
 <div class="card border-0 shadow-sm" style="border-radius:12px;">
     <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
         <h5 class="mb-0 fw-bold" style="color:#1e293b;font-size:1.1rem;">Daftar Skema Hibah</h5>
-        <form action="{{ route('master.skema.index') }}" method="GET" class="d-flex" style="max-width:300px;">
-            <div class="input-group">
-                <input type="text" name="search" class="form-control" placeholder="Cari skema..." value="{{ request('search') }}" style="border-radius:8px 0 0 8px;">
-                <button type="submit" class="btn btn-outline-secondary" style="border-radius:0 8px 8px 0;"><i class="bi bi-search"></i></button>
+        <form action="{{ route('master.skema.index') }}" method="GET" class="d-flex align-items-center gap-2">
+            @if(request('search'))
+                <a href="{{ route('master.skema.index') }}" class="btn btn-light text-danger d-flex align-items-center gap-1" style="border-radius: 8px; border: 1px solid #fecaca; font-size: 0.85rem; font-weight: 500; height: 38px; padding: 0 12px;">
+                    <i class="bi bi-x-circle-fill"></i> Bersihkan
+                </a>
+            @endif
+            <div class="position-relative" style="width:260px;">
+                <i class="bi bi-search text-muted" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; pointer-events: none;"></i>
+                <input type="text" name="search" class="form-control filter-search-input" placeholder="Cari skema..." value="{{ request('search') }}">
             </div>
         </form>
     </div>

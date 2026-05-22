@@ -42,6 +42,12 @@ Route::middleware(['auth'])->group(function () {
         
         // Tahun Anggaran
         Route::resource('tahun-anggaran', \App\Http\Controllers\TahunAnggaranController::class)->except(['show']);
+
+        // Bidang Fokus
+        Route::resource('bidang-fokus', \App\Http\Controllers\BidangFokusController::class)->except(['show']);
+
+        // Rumpun Ilmu
+        Route::resource('rumpun-ilmu', \App\Http\Controllers\RumpunIlmuController::class)->except(['show']);
         
         // Pengguna
         Route::post('pengguna/{pengguna}/reset-password', [\App\Http\Controllers\PenggunaController::class, 'resetPassword'])->name('pengguna.reset');
@@ -58,11 +64,13 @@ Route::middleware(['auth'])->group(function () {
             Route::resource('pengumuman', \App\Http\Controllers\Admin\Cms\PengumumanController::class)->except(['show']);
             Route::resource('carousel', \App\Http\Controllers\Admin\Cms\CarouselController::class)->except(['show']);
             Route::resource('fitur', \App\Http\Controllers\Admin\Cms\FiturUnggulanController::class)->except(['show']);
+            Route::resource('e-katalog', \App\Http\Controllers\Admin\Cms\EKatalogController::class)->except(['show']);
             Route::get('pengaturan', [\App\Http\Controllers\Admin\Cms\LandingSettingController::class, 'index'])->name('pengaturan.index');
             Route::post('pengaturan', [\App\Http\Controllers\Admin\Cms\LandingSettingController::class, 'update'])->name('pengaturan.update');
         });
         Route::prefix('penelitian')->name('penelitian.')->group(function () {
             Route::get('proposal', [\App\Http\Controllers\Admin\ProposalAdminController::class, 'index'])->name('proposal.index');
+            Route::get('proposal/sla', [\App\Http\Controllers\Admin\ProposalAdminController::class, 'sla'])->name('proposal.sla');
             Route::post('proposal/{id_proposal}/assign-reviewer', [\App\Http\Controllers\Admin\ProposalAdminController::class, 'assignReviewer'])->name('proposal.assign_reviewer');
             Route::post('proposal/{id_proposal}/set-status', [\App\Http\Controllers\Admin\ProposalAdminController::class, 'setStatus'])->name('proposal.set_status');
             
@@ -214,5 +222,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('notifikasi/{id}/read', [\App\Http\Controllers\NotifikasiController::class, 'markRead'])->name('notifikasi.read');
     Route::post('notifikasi/read-all', [\App\Http\Controllers\NotifikasiController::class, 'markAllRead'])->name('notifikasi.read_all');
 });
+
+// ── Wildcard Storage Fallback ───────────────────────────────────────────────
+Route::get('storage/{path}', [\App\Http\Controllers\StorageController::class, 'serve'])->where('path', '.*');
 
 

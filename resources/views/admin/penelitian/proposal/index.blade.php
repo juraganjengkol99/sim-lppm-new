@@ -83,6 +83,11 @@
                                 <div class="text-muted" style="font-size:.75rem;">
                                     Kode: {{ $prop->kode_proposal }} | Skema: {{ $prop->skema->nama_skema ?? '-' }}
                                 </div>
+                                <div class="d-flex align-items-center gap-2 mt-1">
+                                    <button class="btn btn-xs btn-outline-secondary py-0 px-2 fw-semibold" style="font-size: .7rem; border-radius: 4px; padding: 2px 6px;" data-bs-toggle="modal" data-bs-target="#historyModal-{{ $prop->id_proposal }}">
+                                        <i class="bi bi-clock-history me-1"></i> SLA & Riwayat
+                                    </button>
+                                </div>
                             </td>
                             <td>
                                 <div class="fw-bold">{{ $prop->ketua->nama_lengkap ?? '-' }}</div>
@@ -96,8 +101,51 @@
                                     if ($prop->status == 'DISETUJUI') $badge = 'success';
                                     if ($prop->status == 'DITOLAK') $badge = 'danger';
                                     if ($prop->status == 'DIKEMBALIKAN') $badge = 'secondary';
+
+                                    $latestLog = $prop->logStatus->last();
+                                    $slaText = null;
+                                    if ($latestLog) {
+                                        $logTime = \Carbon\Carbon::parse($latestLog->created_at);
+                                        if (!in_array($prop->status, ['DISETUJUI', 'DITOLAK', 'SELESAI'])) {
+                                            $diff = $logTime->diff(\Carbon\Carbon::now());
+                                            $parts = [];
+                                            if ($diff->y > 0) $parts[] = $diff->y . ' thn';
+                                            if ($diff->m > 0) $parts[] = $diff->m . ' bln';
+                                            if ($diff->d > 0) $parts[] = $diff->d . ' hari';
+                                            if ($diff->h > 0) $parts[] = $diff->h . ' jam';
+                                            if ($diff->i > 0) $parts[] = $diff->i . ' mnt';
+                                            $slaText = empty($parts) ? 'Baru saja' : implode(' ', array_slice($parts, 0, 2));
+                                        } else {
+                                            // Total SLA from created_at to final update
+                                            $diff = \Carbon\Carbon::parse($prop->created_at)->diff($logTime);
+                                            $parts = [];
+                                            if ($diff->y > 0) $parts[] = $diff->y . ' thn';
+                                            if ($diff->m > 0) $parts[] = $diff->m . ' bln';
+                                            if ($diff->d > 0) $parts[] = $diff->d . ' hari';
+                                            if ($diff->h > 0) $parts[] = $diff->h . ' jam';
+                                            if ($diff->i > 0) $parts[] = $diff->i . ' mnt';
+                                            $slaText = empty($parts) ? '-' : implode(' ', array_slice($parts, 0, 2));
+                                        }
+                                    } else {
+                                        // Fallback if logs are empty (historical records)
+                                        $startTime = \Carbon\Carbon::parse($prop->created_at);
+                                        $endTime = !in_array($prop->status, ['DISETUJUI', 'DITOLAK', 'SELESAI']) ? \Carbon\Carbon::now() : \Carbon\Carbon::parse($prop->updated_at);
+                                        $diff = $startTime->diff($endTime);
+                                        $parts = [];
+                                        if ($diff->y > 0) $parts[] = $diff->y . ' thn';
+                                        if ($diff->m > 0) $parts[] = $diff->m . ' bln';
+                                        if ($diff->d > 0) $parts[] = $diff->d . ' hari';
+                                        if ($diff->h > 0) $parts[] = $diff->h . ' jam';
+                                        if ($diff->i > 0) $parts[] = $diff->i . ' mnt';
+                                        $slaText = empty($parts) ? '-' : implode(' ', array_slice($parts, 0, 2));
+                                    }
                                 @endphp
                                 <span class="badge bg-{{ $badge }}">{{ $prop->status }}</span>
+                                @if($slaText)
+                                    <div class="mt-1 small" style="font-size: 0.72rem; font-weight: 600; color: #475569;">
+                                        <i class="bi bi-hourglass-split me-1 text-primary"></i> SLA: <span class="text-dark">{{ $slaText }}</span>
+                                    </div>
+                                @endif
                             </td>
                             <td>
                                 @php
@@ -289,6 +337,210 @@
                                         </div>
                                     </div>
                                 @endif
+
+                                <!-- Modal Riwayat & SLA -->
+                                <div class="modal fade text-start" id="historyModal-{{ $prop->id_proposal }}" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                                        <div class="modal-content" style="border-radius:12px;border:none;">
+                                            <div class="modal-header border-bottom">
+                                                <h5 class="modal-title fw-bold"><i class="bi bi-clock-history text-primary me-2"></i>Riwayat Alur & SLA Proposal</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body p-4" style="max-height: 70vh; overflow-y: auto;">
+                                                <div class="mb-3 p-3 bg-light rounded-3">
+                                                    <div class="fw-bold" style="font-size: 1rem; color: #1e293b;">{{ $prop->judul }}</div>
+                                                    <div class="text-muted mt-1" style="font-size: .8rem;">
+                                                        Ketua: <strong>{{ $prop->ketua->nama_lengkap ?? '-' }}</strong> | Kode: {{ $prop->kode_proposal }}
+                                                    </div>
+                                                </div>
+
+                                                <div class="position-relative" style="padding-left: 20px; border-left: 2px solid #e2e8f0; margin-left: 15px;">
+                                                    @php
+                                                        $rawLogs = $prop->logStatus ?? collect();
+                                                        $reconstructedLogs = collect();
+
+                                                        // Ensure DRAFT exists
+                                                        $draftLog = $rawLogs->first(fn($l) => $l->status_baru == 'DRAFT');
+                                                        if (!$draftLog) {
+                                                            $reconstructedLogs->push((object)[
+                                                                'status_lama' => null,
+                                                                'status_baru' => 'DRAFT',
+                                                                'created_at' => $prop->created_at,
+                                                                'keterangan' => 'Draft usulan proposal berhasil dibuat.',
+                                                                'pengguna' => $prop->ketua->pengguna ?? null
+                                                            ]);
+                                                        }
+
+                                                        // Ensure DIAJUKAN exists if submit date is present
+                                                        $diajukanLog = $rawLogs->first(fn($l) => $l->status_baru == 'DIAJUKAN');
+                                                        if (!$diajukanLog && $prop->tanggal_submit) {
+                                                            $reconstructedLogs->push((object)[
+                                                                'status_lama' => 'DRAFT',
+                                                                'status_baru' => 'DIAJUKAN',
+                                                                'created_at' => $prop->tanggal_submit,
+                                                                'keterangan' => 'Proposal diajukan oleh Ketua Pengusul.',
+                                                                'pengguna' => $prop->ketua->pengguna ?? null
+                                                            ]);
+                                                        }
+
+                                                        // Ensure DIREVIEW exists if status >= DIREVIEW
+                                                        $direviewLog = $rawLogs->first(fn($l) => $l->status_baru == 'DIREVIEW');
+                                                        if (!$direviewLog && in_array($prop->status, ['DIREVIEW', 'DISETUJUI', 'DITOLAK', 'DIKEMBALIKAN'])) {
+                                                            $penugasanObj = $prop->reviewerPenugasan->first();
+                                                            if ($penugasanObj) {
+                                                                $reconstructedLogs->push((object)[
+                                                                    'status_lama' => 'DIAJUKAN',
+                                                                    'status_baru' => 'DIREVIEW',
+                                                                    'created_at' => $penugasanObj->tanggal_tugas ?? ($prop->tanggal_submit ? \Carbon\Carbon::parse($prop->tanggal_submit)->addHours(12) : $prop->created_at->addHours(12)),
+                                                                    'keterangan' => 'Reviewer ' . ($penugasanObj->reviewer->nama_lengkap ?? '') . ' ditugaskan, proposal dalam proses penilaian.',
+                                                                    'pengguna' => $penugasanObj->operator ?? null
+                                                                ]);
+                                                            }
+                                                        }
+
+                                                        // Ensure terminal status exists
+                                                        if (in_array($prop->status, ['DISETUJUI', 'DITOLAK', 'DIKEMBALIKAN'])) {
+                                                            $terminalLog = $rawLogs->first(fn($l) => $l->status_baru == $prop->status);
+                                                            if (!$terminalLog) {
+                                                                $reconstructedLogs->push((object)[
+                                                                    'status_lama' => 'DIREVIEW',
+                                                                    'status_baru' => $prop->status,
+                                                                    'created_at' => $prop->updated_at ?? $prop->tanggal_didanai ?? $prop->created_at->addDays(5),
+                                                                    'keterangan' => $prop->keterangan_status ?? 'Penetapan status oleh operator LPPM.',
+                                                                    'pengguna' => null
+                                                                ]);
+                                                            }
+                                                        }
+
+                                                        // Merge and sort
+                                                        $mergedLogs = $rawLogs->concat($reconstructedLogs);
+                                                        $logs = $mergedLogs->sortBy(function($l) {
+                                                            return \Carbon\Carbon::parse($l->created_at)->timestamp;
+                                                        })->values();
+
+                                                        $prevTime = null;
+                                                    @endphp
+
+                                                    @foreach($logs as $index => $log)
+                                                        @php
+                                                            $currentTime = \Carbon\Carbon::parse($log->created_at);
+                                                            $durationStr = null;
+                                                            if ($prevTime) {
+                                                                $diff = $prevTime->diff($currentTime);
+                                                                $parts = [];
+                                                                if ($diff->y > 0) $parts[] = $diff->y . ' thn';
+                                                                if ($diff->m > 0) $parts[] = $diff->m . ' bln';
+                                                                if ($diff->d > 0) $parts[] = $diff->d . ' hari';
+                                                                if ($diff->h > 0) $parts[] = $diff->h . ' jam';
+                                                                if ($diff->i > 0) $parts[] = $diff->i . ' mnt';
+                                                                
+                                                                $durationStr = empty($parts) ? 'Kurang dari 1 menit' : implode(', ', $parts);
+                                                            }
+                                                            $prevTime = $currentTime;
+
+                                                            $status = $log->status_baru;
+                                                            $icon = 'bi-journal';
+                                                            $color = '#64748b';
+                                                            $bgLight = '#f8fafc';
+                                                            $borderTheme = '#cbd5e1';
+
+                                                            if ($status == 'DRAFT') {
+                                                                $icon = 'bi-file-earmark-diff';
+                                                                $color = '#d97706';
+                                                                $bgLight = '#fffbeb';
+                                                                $borderTheme = '#fef3c7';
+                                                            } elseif ($status == 'DIAJUKAN') {
+                                                                $icon = 'bi-send-fill';
+                                                                $color = '#0284c7';
+                                                                $bgLight = '#f0f9ff';
+                                                                $borderTheme = '#e0f2fe';
+                                                            } elseif ($status == 'DIREVIEW') {
+                                                                $icon = 'bi-search';
+                                                                $color = '#7c3aed';
+                                                                $bgLight = '#faf5ff';
+                                                                $borderTheme = '#f3e8ff';
+                                                            } elseif ($status == 'DISETUJUI' || $status == 'SELESAI') {
+                                                                $icon = 'bi-check-circle-fill';
+                                                                $color = '#16a34a';
+                                                                $bgLight = '#f0fdf4';
+                                                                $borderTheme = '#dcfce7';
+                                                            } elseif ($status == 'DITOLAK') {
+                                                                $icon = 'bi-x-circle-fill';
+                                                                $color = '#dc2626';
+                                                                $bgLight = '#fef2f2';
+                                                                $borderTheme = '#fee2e2';
+                                                            } elseif ($status == 'DIKEMBALIKAN') {
+                                                                $icon = 'bi-arrow-counterclockwise';
+                                                                $color = '#ea580c';
+                                                                $bgLight = '#fff7ed';
+                                                                $borderTheme = '#ffedd5';
+                                                            }
+                                                        @endphp
+
+                                                        <div class="position-relative mb-4">
+                                                            <div class="position-absolute d-flex align-items-center justify-content-center" 
+                                                                 style="left: -32px; top: 0; width: 24px; height: 24px; border-radius: 50%; background: white; border: 2px solid {{ $color }}; color: {{ $color }}; z-index: 1; font-size: 0.75rem;">
+                                                                <i class="bi {{ $icon }}"></i>
+                                                            </div>
+
+                                                            <div class="card border shadow-none" style="border-radius: 10px; border-color: {{ $borderTheme }} !important; background-color: {{ $bgLight }};">
+                                                                <div class="card-body p-3">
+                                                                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                                                                        <div>
+                                                                            <span class="badge" style="background-color: {{ $color }}; color: white; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;">
+                                                                                {{ $status }}
+                                                                            </span>
+                                                                            @if($durationStr)
+                                                                                <span class="badge bg-white text-dark border ms-2" style="font-size: 0.7rem; font-weight: 600; border-radius: 5px;">
+                                                                                    <i class="bi bi-hourglass-split text-muted me-1"></i> Durasi langkah: <strong>{{ $durationStr }}</strong>
+                                                                                </span>
+                                                                            @endif
+                                                                        </div>
+                                                                        <div class="text-muted" style="font-size: 0.8rem;">
+                                                                            <i class="bi bi-clock me-1"></i> {{ $currentTime->format('d M Y H:i') }}
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <p class="mt-2 mb-2 text-dark" style="font-size: 0.9rem; line-height: 1.5; font-weight: 500;">
+                                                                        {{ $log->keterangan }}
+                                                                    </p>
+
+                                                                    <div class="d-flex justify-content-between align-items-center flex-wrap pt-2 border-top mt-2" style="border-color: rgba(0,0,0,0.05) !important;">
+                                                                        <div class="text-muted" style="font-size: 0.75rem;">
+                                                                            <i class="bi bi-person-circle me-1"></i> Aktor: <strong style="color: #334155;">{{ $log->pengguna->name ?? 'Sistem / Operator' }}</strong>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        @if($loop->last && !in_array($status, ['DISETUJUI', 'DITOLAK', 'SELESAI']))
+                                                            @php
+                                                                $now = \Carbon\Carbon::now();
+                                                                $diffActive = $currentTime->diff($now);
+                                                                $partsActive = [];
+                                                                if ($diffActive->y > 0) $partsActive[] = $diffActive->y . ' thn';
+                                                                if ($diffActive->m > 0) $partsActive[] = $diffActive->m . ' bln';
+                                                                if ($diffActive->d > 0) $partsActive[] = $diffActive->d . ' hari';
+                                                                if ($diffActive->h > 0) $partsActive[] = $diffActive->h . ' jam';
+                                                                if ($diffActive->i > 0) $partsActive[] = $diffActive->i . ' mnt';
+                                                                
+                                                                $activeDuration = empty($partsActive) ? 'Baru saja' : implode(', ', $partsActive);
+                                                            @endphp
+                                                            <div class="alert alert-primary d-flex align-items-center gap-2 border-0 shadow-none mb-0" 
+                                                                 style="border-radius: 8px; margin-left: 0; background-color: #eff6ff; color: #1d4ed8; font-size: 0.85rem; font-weight: 500;">
+                                                                <i class="bi bi-info-circle-fill fs-5"></i>
+                                                                <div>
+                                                                    Siklus usulan sedang aktif di status <strong class="text-uppercase">{{ $status }}</strong> selama <strong>{{ $activeDuration }}</strong>.
+                                                                </div>
+                                                            </div>
+                                                        @endif
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -313,6 +565,13 @@
 
 @push('scripts')
 <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+    });
+
     function toggleSkUpload(idProposal) {
         const select = document.getElementById('selectStatus-' + idProposal);
         const skUpload = document.getElementById('skUpload-' + idProposal);

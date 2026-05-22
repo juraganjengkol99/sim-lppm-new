@@ -189,6 +189,84 @@
                 </div>
             </div>
 
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="card-title mb-0 fw-bold text-primary">
+                        <i class="bi bi-envelope-fill me-2"></i>Konfigurasi SMTP Email
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small mb-4">Atur konfigurasi server SMTP di bawah ini untuk mengirimkan pemberitahuan sistem lewat email secara otomatis kepada pengguna.</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Mail Host</label>
+                                <input type="text" name="mail_host" class="form-control @error('mail_host') is-invalid @enderror" 
+                                    value="{{ old('mail_host', $pengaturan->mail_host) }}" placeholder="e.g. smtp.gmail.com">
+                                @error('mail_host')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Mail Port</label>
+                                <input type="number" name="mail_port" class="form-control @error('mail_port') is-invalid @enderror" 
+                                    value="{{ old('mail_port', $pengaturan->mail_port) }}" placeholder="e.g. 587 atau 465">
+                                @error('mail_port')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Mail Encryption</label>
+                                <select name="mail_encryption" class="form-select @error('mail_encryption') is-invalid @enderror">
+                                    <option value="" {{ old('mail_encryption', $pengaturan->mail_encryption) == '' ? 'selected' : '' }}>None</option>
+                                    <option value="tls" {{ old('mail_encryption', $pengaturan->mail_encryption) == 'tls' ? 'selected' : '' }}>TLS</option>
+                                    <option value="ssl" {{ old('mail_encryption', $pengaturan->mail_encryption) == 'ssl' ? 'selected' : '' }}>SSL</option>
+                                </select>
+                                @error('mail_encryption')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Mail Username</label>
+                                <input type="text" name="mail_username" class="form-control @error('mail_username') is-invalid @enderror" 
+                                    value="{{ old('mail_username', $pengaturan->mail_username) }}" placeholder="e.g. email@gmail.com">
+                                @error('mail_username')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Mail Password</label>
+                                <input type="password" name="mail_password" class="form-control @error('mail_password') is-invalid @enderror" 
+                                    value="{{ old('mail_password', $pengaturan->mail_password) }}" placeholder="Masukkan password SMTP">
+                                @error('mail_password')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Pengirim Email (Address)</label>
+                                    <input type="email" name="mail_from_address" class="form-control @error('mail_from_address') is-invalid @enderror" 
+                                        value="{{ old('mail_from_address', $pengaturan->mail_from_address) }}" placeholder="e.g. noreply@horizon.ac.id">
+                                    @error('mail_from_address')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Nama Pengirim (Name)</label>
+                                    <input type="text" name="mail_from_name" class="form-control @error('mail_from_name') is-invalid @enderror" 
+                                        value="{{ old('mail_from_name', $pengaturan->mail_from_name) }}" placeholder="e.g. LPPM Horizon">
+                                    @error('mail_from_name')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="card border-0 shadow-sm mb-5">
                 <div class="card-body py-3 d-flex justify-content-end gap-2">
                     <button type="reset" class="btn btn-light px-4">

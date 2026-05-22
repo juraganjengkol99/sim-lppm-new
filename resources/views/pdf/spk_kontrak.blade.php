@@ -1,3 +1,8 @@
+@php
+    if (!isset($pengaturan)) {
+        $pengaturan = \App\Models\Pengaturan::first();
+    }
+@endphp
 <!DOCTYPE html>
 <html>
 <head>
@@ -5,15 +10,14 @@
     <title>Surat Perjanjian Kerja</title>
     <style>
         body { font-family: 'Times New Roman', serif; font-size: 12px; line-height: 1.6; color: #000; padding: 0 40px; }
-        .header { text-align: center; margin-bottom: 20px; border-bottom: 3px double #000; padding-bottom: 15px; }
-        .header h2 { font-size: 16px; margin: 0; text-transform: uppercase; }
-        .header h3 { font-size: 13px; margin: 0; }
+        .header-table { width: 100%; border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 20px; }
+        .header-table td { border: none !important; }
         .title { text-align: center; font-weight: bold; font-size: 14px; text-decoration: underline; margin: 20px 0; text-transform: uppercase; }
         .subtitle { text-align: center; font-size: 11px; margin-bottom: 20px; }
         .section { margin-bottom: 15px; }
         .section-title { font-weight: bold; margin-bottom: 5px; }
         table.info { width: 100%; border: none; }
-        table.info td { padding: 3px 5px; }
+        table.info td { padding: 3px 5px; border: none !important; }
         table.info td:first-child { width: 160px; font-weight: bold; }
         table.info td:nth-child(2) { width: 10px; }
         .pasal { font-weight: bold; text-align: center; margin: 15px 0 5px; }
@@ -23,11 +27,27 @@
     </style>
 </head>
 <body>
-    <div class="header">
-        <h2>{{ $pengaturan->nama_institusi ?? 'Universitas Horizon' }}</h2>
-        <h3>Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM)</h3>
-        <p style="margin:0;font-size:10px;">{{ $pengaturan->alamat ?? 'Jl. Kampus No. 1' }} · Telp. {{ $pengaturan->no_telp ?? '(021) 123-456' }} · {{ $pengaturan->email_kontak ?? 'lppm@universitas-horizon.ac.id' }}</p>
-    </div>
+    <table class="header-table">
+        <tr>
+            @if(isset($pengaturan) && $pengaturan->logo_b64)
+                <td style="width: 60px; vertical-align: middle; text-align: left; padding: 0;">
+                    <img src="{{ $pengaturan->logo_b64 }}" style="width: 55px; height: auto;" alt="Logo">
+                </td>
+            @endif
+            <td style="text-align: center; vertical-align: middle; padding: 0;">
+                <h2 style="font-size: 14px; margin: 0; text-transform: uppercase; font-family: 'Times New Roman', serif; font-weight: bold;">{{ $pengaturan->nama_institusi ?? 'Universitas Horizon' }}</h2>
+                <h3 style="font-size: 11px; margin: 2px 0 0; font-family: 'Times New Roman', serif; font-weight: bold;">LEMBAGA PENELITIAN DAN PENGABDIAN KEPADA MASYARAKAT (LPPM)</h3>
+                <p style="margin: 3px 0 0; font-size: 8px; font-family: 'Times New Roman', serif; line-height: 1.3;">
+                    {{ $pengaturan->alamat ?? 'Jl. Kampus No. 1' }}<br>
+                    Telp. {{ $pengaturan->no_telp ?? '(021) 123-456' }} · Email: {{ $pengaturan->email_kontak ?? 'lppm@universitas-horizon.ac.id' }}
+                </p>
+            </td>
+            @if(isset($pengaturan) && $pengaturan->logo_b64)
+                <td style="width: 60px; padding: 0;"></td>
+            @endif
+        </tr>
+    </table>
+
 
     <div class="title">Surat Perjanjian Kerja (SPK)</div>
     <div class="subtitle">Nomor: {{ $proposal->kode_proposal }}/SPK/LPPM/{{ date('Y') }}</div>

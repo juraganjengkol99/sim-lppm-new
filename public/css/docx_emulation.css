@@ -1,0 +1,175 @@
+/* ==========================================================================
+   MICROSOFT WORD (DOCX) LAYOUT EMULATION FOR LPPM SIM
+   ========================================================================== */
+
+/* Meja Kerja Abu-abu (Desktop Simulator) */
+.docx-workspace {
+    background-color: #eceff1 !important; /* Soft premium grey-blue office desk color */
+    padding: 40px 20px !important;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    overflow-x: auto;
+    min-height: 600px;
+    box-sizing: border-box;
+}
+
+/* Simulasi Halaman A4 */
+.docx-paper {
+    background: #ffffff !important;
+    color: #111111 !important;
+    width: 100%;
+    max-width: 210mm; /* Lebar standar A4 */
+    min-height: 297mm; /* Tinggi proporsional A4 */
+    padding: 2.54cm 2.54cm 2.54cm 2.54cm !important; /* Margin standar 1 inci (2.54cm) */
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 12px rgba(0, 0, 0, 0.04) !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 2px;
+    box-sizing: border-box;
+    position: relative;
+    font-family: "Times New Roman", Times, Baskerville, Georgia, serif !important;
+}
+
+/* Header & Footer Dokumen */
+.docx-header-sim {
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 6px;
+    margin-bottom: 25px;
+    color: #64748b;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 8.5pt !important;
+    font-weight: 500;
+}
+
+.docx-footer-sim {
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 6px;
+    margin-top: 40px;
+    color: #64748b;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 8.5pt !important;
+    font-weight: 500;
+}
+
+/* Tipografi Isi Dokumen */
+.docx-content {
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+    color: #111111 !important;
+    text-align: justify !important;
+}
+
+.docx-content p {
+    text-align: justify !important;
+    margin-top: 0 !important;
+    margin-bottom: 12pt !important;
+    text-indent: 1.25cm; /* Indentasi akademik */
+}
+
+/* Paragraf tanpa indentasi (seperti gambar, list, sub-judul, atau paragraf pertama opsional) */
+.docx-content p.no-indent,
+.docx-content p:first-child,
+.docx-content p:has(img),
+.docx-content p:has(table),
+.docx-content p:has(ul),
+.docx-content p:has(ol) {
+    text-indent: 0 !important;
+}
+
+/* Heading Word Style */
+.docx-content h1, 
+.docx-content h2, 
+.docx-content h3, 
+.docx-content h4 {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-weight: bold !important;
+    color: #000000 !important;
+    text-indent: 0 !important;
+    margin-bottom: 8pt !important;
+}
+
+.docx-content h1 {
+    font-size: 16pt !important;
+    margin-top: 22pt !important;
+    border-bottom: 2px solid #111111;
+    padding-bottom: 4px;
+}
+
+.docx-content h2 {
+    font-size: 14pt !important;
+    margin-top: 18pt !important;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 2px;
+}
+
+.docx-content h3 {
+    font-size: 12pt !important;
+    margin-top: 14pt !important;
+}
+
+/* Tabel di dalam Dokumen Word */
+.docx-content table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 12pt 0 !important;
+    text-indent: 0 !important;
+}
+
+.docx-content table td, 
+.docx-content table th {
+    border: 1px solid #111111 !important;
+    padding: 8px 12px !important;
+    font-size: 11pt !important;
+    vertical-align: middle !important;
+}
+
+.docx-content table th {
+    background-color: #f8fafc !important;
+    font-weight: bold !important;
+    text-align: center !important;
+}
+
+/* List / Bulleting */
+.docx-content ul, 
+.docx-content ol {
+    margin-top: 0 !important;
+    margin-bottom: 12pt !important;
+    padding-left: 24pt !important;
+    text-indent: 0 !important;
+}
+
+.docx-content li {
+    margin-bottom: 6pt !important;
+    text-align: justify !important;
+    text-indent: 0 !important;
+}
+
+/* Styling CKEditor agar menyerupai halaman kertas DOCX */
+.substansi-block .ck-editor__editable {
+    min-height: 350px;
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+    padding: 1.5cm 1.5cm !important; /* Margin kertas di dalam editor */
+    text-align: justify !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02) !important;
+}
+
+.substansi-block .ck-editor__editable p {
+    margin-top: 0 !important;
+    margin-bottom: 12pt !important;
+    text-indent: 1.25cm !important;
+}
+
+.substansi-block .ck-toolbar {
+    border-radius: 8px 8px 0 0 !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-bottom: none !important;
+}

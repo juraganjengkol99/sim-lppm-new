@@ -1,3 +1,8 @@
+@php
+    if (!isset($pengaturan)) {
+        $pengaturan = \App\Models\Pengaturan::first();
+    }
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -84,11 +89,26 @@
 </head>
 <body>
 
-    <div class="header">
-        <h3>Kementerian Pendidikan Tinggi, Sains, dan Teknologi</h3>
-        <p>Jalan Jenderal Sudirman, Senayan, Jakarta Pusat 10270</p>
-        <p>https://bima.kemdiktisaintek.go.id</p>
-    </div>
+    <table style="width: 100%; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 15px;">
+        <tr>
+            @if(isset($pengaturan) && $pengaturan->logo_b64)
+                <td style="width: 50px; border: none; padding: 0; vertical-align: middle;">
+                    <img src="{{ $pengaturan->logo_b64 }}" style="width: 45px; height: auto;" alt="Logo">
+                </td>
+            @endif
+            <td style="border: none; padding: 0 10px; vertical-align: middle; text-align: left;">
+                <h3 style="margin: 0; font-size: 12px; font-weight: bold; text-transform: uppercase;">{{ $pengaturan->nama_institusi ?? 'Universitas Horizon Indonesia' }}</h3>
+                <p style="margin: 2px 0 0; font-size: 9px; color: #4b5563; line-height: 1.2;">Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM)</p>
+                <p style="margin: 2px 0 0; font-size: 8px; color: #6b7280; line-height: 1.2;">Dicetak melalui {{ $pengaturan->nama_aplikasi ?? 'SIM LPPM' }}</p>
+            </td>
+            <td style="border: none; text-align: right; vertical-align: middle; font-size: 8px; color: #6b7280; width: 230px; padding: 0; line-height: 1.3;">
+                <strong>Kementerian Pendidikan Tinggi, Sains, dan Teknologi</strong><br>
+                Portal BIMA (Simulasi Dokumen)<br>
+                https://bima.kemdiktisaintek.go.id
+            </td>
+        </tr>
+    </table>
+
 
     <div class="info-box text-danger fw-bold">
         PROTEKSI ISI PROPOSAL<br>

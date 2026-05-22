@@ -209,6 +209,39 @@
             font-size: .8rem !important;
             color: #64748b !important;
         }
+
+        /* Premium Filter Controls */
+        .filter-search-input {
+            padding-left: 35px !important;
+            border-radius: 8px !important;
+            border: 1px solid #cbd5e1 !important;
+            font-size: 0.9rem !important;
+            background-color: #f8fafc !important;
+            transition: all 0.2s ease-in-out !important;
+            height: 38px !important;
+        }
+        .filter-search-input:focus {
+            background-color: #fff !important;
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.15) !important;
+            outline: 0;
+        }
+        .filter-select {
+            border-radius: 8px !important;
+            border: 1px solid #cbd5e1 !important;
+            font-size: 0.9rem !important;
+            background-color: #f8fafc !important;
+            transition: all 0.2s ease-in-out !important;
+            height: 38px !important;
+            padding: 0 36px 0 12px !important;
+            font-weight: 500 !important;
+        }
+        .filter-select:focus {
+            background-color: #fff !important;
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.15) !important;
+            outline: 0;
+        }
     </style>
     @stack('styles')
 </head>
@@ -464,6 +497,20 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
+                                        <a href="{{ route('master.bidang-fokus.index') }}"
+                                            class="nav-link {{ request()->routeIs('master.bidang-fokus.*') ? 'active' : '' }}">
+                                            <i class="nav-icon bi bi-bookmark-check"></i>
+                                            <p>Bidang Fokus</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{{ route('master.rumpun-ilmu.index') }}"
+                                            class="nav-link {{ request()->routeIs('master.rumpun-ilmu.*') ? 'active' : '' }}">
+                                            <i class="nav-icon bi bi-diagram-2"></i>
+                                            <p>Rumpun Ilmu</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
                                         <a href="{{ route('master.pengguna.index') }}"
                                             class="nav-link {{ request()->routeIs('master.pengguna.*') ? 'active' : '' }}">
                                             <i class="nav-icon bi bi-people-fill"></i>
@@ -520,6 +567,13 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
+                                        <a href="{{ route('admin.cms.e-katalog.index') }}"
+                                            class="nav-link {{ request()->routeIs('admin.cms.e-katalog.*') ? 'active' : '' }}">
+                                            <i class="nav-icon bi bi-journal-album"></i>
+                                            <p>E-Katalog</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
                                         <a href="{{ route('admin.cms.pengaturan.index') }}"
                                             class="nav-link {{ request()->routeIs('admin.cms.pengaturan.*') ? 'active' : '' }}">
                                             <i class="nav-icon bi bi-gear"></i>
@@ -540,6 +594,13 @@
                                     <p>Usulan Masuk <span class="badge bg-danger ms-1"
                                             style="font-size:.65rem;">{{ \App\Models\ProposalPenelitian::where('status', 'DIAJUKAN')->count() }}</span>
                                     </p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('admin.penelitian.proposal.sla') }}"
+                                    class="nav-link {{ request()->routeIs('admin.penelitian.proposal.sla') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-hourglass-split"></i>
+                                    <p>Monitoring SLA & Alur</p>
                                 </a>
                             </li>
                             <li class="nav-item">

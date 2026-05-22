@@ -16,9 +16,39 @@ class LandingController extends Controller
         return view('landing.index', compact('carousels', 'beritas', 'pengumumans', 'fiturs'));
     }
 
-    public function eKatalog()
+    public function eKatalog(Request $request)
     {
-        $dokumens = \App\Models\MasterDokumenLppm::where('is_publik', true)->orderBy('tahun', 'desc')->orderBy('kategori', 'asc')->get();
-        return view('landing.e-katalog', compact('dokumens'));
+        $query = \App\Models\MasterDokumenLppm::with(['fakultas', 'prodi'])->where('is_publik', true);
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('judul_dokumen', 'like', '%' . $search . '%')
+                  ->orWhere('deskripsi', 'like', '%' . $search . '%')
+                  ->orWhere('kategori', 'like', '%' . $search . '%');
+            });
+        }
+
+        if ($request->filled('fakultas')) {
+            $query->where('id_fakultas', $request->fakultas);
+        }
+
+        if ($request->filled('prodi')) {
+            $query->where('id_prodi', $request->prodi);
+        }
+
+        $dokumens = $query->orderBy('tahun', 'desc')->orderBy('kategori', 'asc')->get();
+
+        $fakultas = \App\Models\UnitKerja::where('jenis_unit', 'FAKULTAS')
+            ->where('is_aktif', true)
+            ->orderBy('nama_unit', 'asc')
+            ->get();
+
+        $prodi = \App\Models\UnitKerja::where('jenis_unit', 'PRODI')
+            ->where('is_aktif', true)
+            ->orderBy('nama_unit', 'asc')
+            ->get();
+
+        return view('landing.e-katalog', compact('dokumens', 'fakultas', 'prodi'));
     }
 }

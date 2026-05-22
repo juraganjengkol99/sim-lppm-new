@@ -32,7 +32,7 @@
                             @error('nama_lengkap') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
-                        <div class="col-md-8">
+                        <div class="col-md-5">
                             <label class="form-label fw-bold" style="font-size:.85rem;color:#475569;">Program Studi <span class="text-danger">*</span></label>
                             <select name="id_unit" class="form-select @error('id_unit') is-invalid @enderror" required>
                                 <option value="">-- Pilih Prodi --</option>
@@ -43,6 +43,16 @@
                                 @endforeach
                             </select>
                             @error('id_unit') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold" style="font-size:.85rem;color:#475569;">Jenis Kelamin <span class="text-danger">*</span></label>
+                            <select name="jenis_kelamin" class="form-select @error('jenis_kelamin') is-invalid @enderror" required>
+                                <option value="">-- Pilih --</option>
+                                <option value="L" {{ old('jenis_kelamin') == 'L' ? 'selected' : '' }}>Laki-laki</option>
+                                <option value="P" {{ old('jenis_kelamin') == 'P' ? 'selected' : '' }}>Perempuan</option>
+                            </select>
+                            @error('jenis_kelamin') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="col-md-4">

@@ -60,6 +60,40 @@ class ProposalAdminController extends Controller
         return view('admin.penelitian.proposal.index', compact('proposals', 'dosens', 'tahuns', 'skemas'));
     }
 
+    public function sla(Request $request)
+    {
+        $query = ProposalPenelitian::with(['ketua', 'skema', 'logStatus', 'reviewerPenugasan.reviewer'])
+            ->where('status', '!=', 'DRAFT');
+
+        // Search Filter
+        if ($request->search) {
+            $query->where(function($q) use ($request) {
+                $q->where('judul', 'like', '%' . $request->search . '%')
+                  ->orWhere('kode_proposal', 'like', '%' . $request->search . '%')
+                  ->orWhereHas('ketua', function($q2) use ($request) {
+                      $q2->where('nama_lengkap', 'like', '%' . $request->search . '%');
+                  });
+            });
+        }
+
+        // Status Filter
+        if ($request->status) {
+            $query->where('status', $request->status);
+        }
+
+        // Jenis Filter (Penelitian / Pengabdian)
+        if ($request->jenis) {
+            $query->whereHas('skema', function($q) use ($request) {
+                $q->where('jenis_skema', $request->jenis);
+            });
+        }
+
+        $proposals = $query->orderBy('tanggal_submit', 'desc')->paginate(15);
+        $skemas = \App\Models\Skema::orderBy('nama_skema')->get();
+
+        return view('admin.penelitian.proposal.sla', compact('proposals', 'skemas'));
+    }
+
     public function assignReviewer(Request $request, $id_proposal)
     {
         $request->validate([
@@ -112,6 +146,18 @@ class ProposalAdminController extends Controller
             'status' => 'BELUM',
             'notif_terkirim' => true
         ]);
+
+        // Kirim Notifikasi ke Reviewer
+        $reviewerUser = \App\Models\Pengguna::where('id_dosen', $request->id_reviewer)->first();
+        if ($reviewerUser) {
+            \App\Models\Notifikasi::create([
+                'id_pengguna' => $reviewerUser->id_pengguna,
+                'judul' => 'Penugasan Reviewer Baru',
+                'isi' => "Anda telah ditugaskan sebagai Reviewer untuk usulan proposal berjudul '" . \Illuminate\Support\Str::limit($proposal->judul, 60) . "'. Batas waktu review: " . \Carbon\Carbon::parse($request->batas_review)->format('d M Y') . ".",
+                'is_read' => false,
+                'url' => route('reviewer.penelitian.penugasan.index')
+            ]);
+        }
 
         // Update status proposal menjadi DIREVIEW jika masih DIAJUKAN
         if ($proposal->status == 'DIAJUKAN') {

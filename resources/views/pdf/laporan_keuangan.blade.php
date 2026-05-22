@@ -1,3 +1,8 @@
+@php
+    if (!isset($pengaturan)) {
+        $pengaturan = \App\Models\Pengaturan::first();
+    }
+@endphp
 <!DOCTYPE html>
 <html>
 <head>
@@ -5,9 +10,8 @@
     <title>Laporan Keuangan LPPM</title>
     <style>
         body { font-family: Arial, sans-serif; font-size: 10px; color: #333; margin: 0; padding: 0; }
-        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #000; padding-bottom: 10px; }
-        .header h2 { margin: 0; font-size: 16px; text-transform: uppercase; }
-        .header p { margin: 5px 0 0; font-size: 11px; }
+        .header-table { width: 100%; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 30px; }
+        .header-table td { border: none !important; }
         .title { text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 20px; text-decoration: underline; }
         table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
         th { background-color: #f2f2f2; border: 1px solid #000; padding: 8px; text-align: left; font-size: 9px; text-transform: uppercase; }
@@ -20,11 +24,26 @@
     </style>
 </head>
 <body>
-    <div class="header">
-        <h2>{{ $pengaturan->nama_institusi ?? 'Universitas Horizon' }}</h2>
-        <p>Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM)</p>
-        <p>{{ $pengaturan->alamat ?? '' }} | Telp: {{ $pengaturan->no_telp ?? '' }}</p>
-    </div>
+    <table class="header-table">
+        <tr>
+            @if(isset($pengaturan) && $pengaturan->logo_b64)
+                <td style="width: 60px; vertical-align: middle; text-align: left; padding: 0;">
+                    <img src="{{ $pengaturan->logo_b64 }}" style="width: 55px; height: auto;" alt="Logo">
+                </td>
+            @endif
+            <td style="text-align: center; vertical-align: middle; padding: 0;">
+                <h2 style="font-size: 14px; margin: 0; text-transform: uppercase; font-family: Arial, sans-serif; font-weight: bold;">{{ $pengaturan->nama_institusi ?? 'Universitas Horizon' }}</h2>
+                <h3 style="font-size: 11px; margin: 2px 0 0; font-family: Arial, sans-serif; font-weight: bold; color: #555;">LEMBAGA PENELITIAN DAN PENGABDIAN KEPADA MASYARAKAT (LPPM)</h3>
+                <p style="margin: 3px 0 0; font-size: 8px; font-family: Arial, sans-serif; line-height: 1.3; color: #666;">
+                    {{ $pengaturan->alamat ?? '' }} | Telp: {{ $pengaturan->no_telp ?? '' }}
+                </p>
+            </td>
+            @if(isset($pengaturan) && $pengaturan->logo_b64)
+                <td style="width: 60px; padding: 0;"></td>
+            @endif
+        </tr>
+    </table>
+
 
     <div class="title">LAPORAN REALISASI PENCAIRAN DANA HIBAH</div>
 

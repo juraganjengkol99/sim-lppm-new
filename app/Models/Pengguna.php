@@ -25,6 +25,7 @@ class Pengguna extends Authenticatable
         'no_hp',
         'foto',
         'is_aktif',
+        'last_login',
     ];
 
     protected $hidden = [
@@ -72,7 +73,7 @@ class Pengguna extends Authenticatable
     public function isAdmin(): bool        { return $this->role === 'ADMIN'; }
     public function isOperator(): bool     { return $this->role === 'OPERATOR'; }
     public function isDosen(): bool        { return $this->role === 'DOSEN'; }
-    public function isReviewer(): bool     { return $this->role === 'REVIEWER'; }
+    public function isReviewer(): bool     { return $this->isDosen() && \App\Models\ReviewerPenugasan::where('id_reviewer', $this->id_dosen)->exists(); }
     public function isMahasiswa(): bool    { return $this->role === 'MAHASISWA'; }
     public function isKeuangan(): bool     { return $this->role === 'KEUANGAN'; }
     public function isPimpinan(): bool     { return $this->role === 'PIMPINAN'; }

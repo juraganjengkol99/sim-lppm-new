@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Pagination\Paginator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,6 +22,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Paginator::useBootstrapFive();
+
+        \Storage::extend('database', function ($app, $config) {
+            $adapter = new \App\Extensions\DatabaseFlysystemAdapter($config['prefix'] ?? '');
+            return new \Illuminate\Filesystem\FilesystemAdapter(
+                new \League\Flysystem\Filesystem($adapter, $config),
+                $adapter,
+                $config
+            );
+        });
+
         // Override sqlsrv connector untuk SQL Server Express (named instance)
         // Agar bisa terkoneksi tanpa TCP/IP (menggunakan named pipes / shared memory)
         \Illuminate\Database\Connection::resolverFor('sqlsrv', function ($connection, $database, $prefix, $config) {
@@ -39,6 +51,25 @@ class AppServiceProvider extends ServiceProvider
             if (\Schema::hasTable('mst_pengaturan')) {
                 $pengaturan = \App\Models\Pengaturan::first();
                 view()->share('pengaturan', $pengaturan);
+
+                if ($pengaturan) {
+                    if (!empty($pengaturan->mail_host)) {
+                        config([
+                            'mail.default' => 'smtp',
+                            'mail.mailers.smtp.host' => $pengaturan->mail_host,
+                            'mail.mailers.smtp.port' => $pengaturan->mail_port ?? 587,
+                            'mail.mailers.smtp.username' => $pengaturan->mail_username,
+                            'mail.mailers.smtp.password' => $pengaturan->mail_password,
+                            'mail.mailers.smtp.encryption' => $pengaturan->mail_encryption ?: null,
+                        ]);
+                    }
+                    if (!empty($pengaturan->mail_from_address)) {
+                        config([
+                            'mail.from.address' => $pengaturan->mail_from_address,
+                            'mail.from.name' => $pengaturan->mail_from_name ?? $pengaturan->nama_aplikasi ?? config('app.name'),
+                        ]);
+                    }
+                }
             }
         } catch (\Exception $e) {
             // Table might not exist yet during migration

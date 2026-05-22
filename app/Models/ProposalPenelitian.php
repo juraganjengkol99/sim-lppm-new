@@ -133,4 +133,117 @@ class ProposalPenelitian extends Model
     {
         return $this->hasMany(ReviewerPenugasan::class, 'id_proposal', 'id_proposal');
     }
+
+    public function logStatus()
+    {
+        return $this->hasMany(PenelitianLogStatus::class, 'id_proposal', 'id_proposal')->orderBy('created_at', 'asc');
+    }
+
+    protected static function booted()
+    {
+        static::created(function ($proposal) {
+            try {
+                \App\Models\PenelitianLogStatus::create([
+                    'id_proposal' => $proposal->id_proposal,
+                    'status_lama' => null,
+                    'status_baru' => 'DRAFT',
+                    'id_pengguna' => auth()->id() ?? $proposal->id_ketua,
+                    'keterangan' => 'Draft usulan proposal berhasil dibuat.'
+                ]);
+            } catch (\Exception $e) {
+                \Illuminate\Support\Facades\Log::error('Gagal mencatat log status created: ' . $e->getMessage());
+            }
+        });
+
+        static::updating(function ($proposal) {
+            if ($proposal->isDirty('status')) {
+                try {
+                    $oldStatus = $proposal->getOriginal('status');
+                    $newStatus = $proposal->status;
+                    $keterangan = $proposal->keterangan_status;
+
+                    if (empty($keterangan)) {
+                        if ($oldStatus == 'DRAFT' && $newStatus == 'DIAJUKAN') {
+                            $keterangan = 'Proposal diajukan oleh Ketua Pengusul.';
+                        } elseif ($oldStatus == 'DIKEMBALIKAN' && $newStatus == 'DIREVIEW') {
+                            $keterangan = 'Revisi proposal diajukan kembali oleh Ketua Pengusul.';
+                        } elseif ($newStatus == 'DIREVIEW') {
+                            $keterangan = 'Reviewer ditugaskan, proposal dalam proses penilaian.';
+                        } elseif ($newStatus == 'SELESAI') {
+                            $keterangan = 'Laporan akhir terverifikasi, usulan dinyatakan SELESAI.';
+                        } else {
+                            $keterangan = "Perubahan status proposal dari {$oldStatus} menjadi {$newStatus}.";
+                        }
+                    }
+
+                    // 1. Simpan log status
+                    \App\Models\PenelitianLogStatus::create([
+                        'id_proposal' => $proposal->id_proposal,
+                        'status_lama' => $oldStatus,
+                        'status_baru' => $newStatus,
+                        'id_pengguna' => auth()->id() ?? $proposal->id_ketua,
+                        'keterangan' => $keterangan
+                    ]);
+
+                    // 2. Kirim Notifikasi Otomatis
+                    $isPenelitian = $proposal->skema && $proposal->skema->jenis_skema === 'PENELITIAN';
+                    
+                    $dosenUrl = '#';
+                    try {
+                        $dosenUrl = $isPenelitian 
+                            ? route('dosen.penelitian.usulan.show', $proposal->id_proposal) 
+                            : route('dosen.pengabdian.usulan.show', $proposal->id_proposal);
+                    } catch (\Exception $ex) {}
+
+                    // A. Notifikasi ke Dosen Ketua Pengusul jika status diubah oleh Admin/Sistem
+                    $dosenUser = \App\Models\Pengguna::where('id_dosen', $proposal->id_ketua)->first();
+                    if ($dosenUser) {
+                        $judulNotif = null;
+                        $isiNotif = null;
+
+                        if ($newStatus == 'DIREVIEW') {
+                            $judulNotif = "Proposal Mulai Direview";
+                            $isiNotif = "Proposal usulan Anda berjudul '" . \Illuminate\Support\Str::limit($proposal->judul, 60) . "' kini sedang dalam proses penilaian oleh Reviewer.";
+                        } elseif ($newStatus == 'DISETUJUI') {
+                            $judulNotif = "Usulan Proposal Disetujui (Didanai)!";
+                            $isiNotif = "Selamat! Proposal usulan Anda berjudul '" . \Illuminate\Support\Str::limit($proposal->judul, 60) . "' telah DISETUJUI oleh LPPM untuk didanai.";
+                        } elseif ($newStatus == 'DITOLAK') {
+                            $judulNotif = "Pengumuman Status Usulan";
+                            $isiNotif = "Proposal usulan Anda berjudul '" . \Illuminate\Support\Str::limit($proposal->judul, 60) . "' telah ditinjau dan dinyatakan DITOLAK (tidak didanai).";
+                        } elseif ($newStatus == 'DIKEMBALIKAN') {
+                            $judulNotif = "Revisi Usulan Proposal";
+                            $isiNotif = "Proposal usulan Anda berjudul '" . \Illuminate\Support\Str::limit($proposal->judul, 60) . "' dikembalikan oleh LPPM untuk direvisi. Silakan periksa komentar.";
+                        }
+
+                        if ($judulNotif && $isiNotif) {
+                            \App\Models\Notifikasi::create([
+                                'id_pengguna' => $dosenUser->id_pengguna,
+                                'judul' => $judulNotif,
+                                'isi' => $isiNotif,
+                                'is_read' => false,
+                                'url' => $dosenUrl
+                            ]);
+                        }
+                    }
+
+                    // B. Notifikasi ke Admin/Operator jika Dosen men-submit (DRAFT -> DIAJUKAN)
+                    if ($oldStatus == 'DRAFT' && $newStatus == 'DIAJUKAN') {
+                        $admins = \App\Models\Pengguna::whereIn('role', ['ADMIN', 'OPERATOR'])->get();
+                        foreach ($admins as $admin) {
+                            \App\Models\Notifikasi::create([
+                                'id_pengguna' => $admin->id_pengguna,
+                                'judul' => "Usulan Baru Diajukan",
+                                'isi' => "Proposal baru berjudul '" . \Illuminate\Support\Str::limit($proposal->judul, 60) . "' telah diajukan oleh " . ($proposal->ketua->nama_lengkap ?? 'Dosen') . ".",
+                                'is_read' => false,
+                                'url' => route('admin.penelitian.proposal.index')
+                            ]);
+                        }
+                    }
+
+                } catch (\Exception $e) {
+                    \Illuminate\Support\Facades\Log::error('Gagal mencatat log status atau notifikasi: ' . $e->getMessage());
+                }
+            }
+        });
+    }
 }

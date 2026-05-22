@@ -1,3 +1,8 @@
+@php
+    if (!isset($pengaturan)) {
+        $pengaturan = \App\Models\Pengaturan::first();
+    }
+@endphp
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,8 +25,22 @@
     </style>
 </head>
 <body>
-    <h2>REKAPITULASI PROPOSAL PENELITIAN & PENGABDIAN</h2>
-    <h4>{{ $pengaturan->nama_aplikasi ?? 'SIM LPPM' }} {{ $pengaturan->nama_institusi ?? 'Universitas Horizon' }} — Dicetak: {{ now()->format('d F Y H:i') }}</h4>
+    <table style="width: 100%; margin-bottom: 20px; border-bottom: 2px solid #1e40af; padding-bottom: 10px;">
+        <tr>
+            @if(isset($pengaturan) && $pengaturan->logo_b64)
+                <td style="width: 50px; border: none; padding: 0; vertical-align: middle;">
+                    <img src="{{ $pengaturan->logo_b64 }}" style="width: 45px; height: auto;" alt="Logo">
+                </td>
+            @endif
+            <td style="border: none; padding: 0 10px; vertical-align: middle; text-align: left;">
+                <h2 style="font-size: 14px; margin: 0; color: #1e40af; text-align: left;">REKAPITULASI PROPOSAL PENELITIAN & PENGABDIAN</h2>
+                <div style="font-size: 9px; color: #64748b; margin-top: 3px;">
+                    {{ $pengaturan->nama_aplikasi ?? 'SIM LPPM' }} {{ $pengaturan->nama_institusi ?? 'Universitas Horizon' }} — Dicetak: {{ now()->format('d F Y H:i') }}
+                </div>
+            </td>
+        </tr>
+    </table>
+
     <table>
         <thead>
             <tr>

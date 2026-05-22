@@ -4,23 +4,11 @@
 @section('breadcrumb')
     <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
     <li class="breadcrumb-item"><a href="{{ route('dosen.pengabdian.usulan.index') }}">Usulan Proposal</a></li>
-    <li class="breadcrumb-item active">Edit Borang</li>
+    <li class="breadcrumb-item active">Edit Usulan</li>
 @endsection
 
 @push('styles')
-<style>
-    .substansi-block .ck-editor__editable {
-        min-height: 200px;
-        font-family: 'Poppins', sans-serif;
-        font-size: .9rem;
-        line-height: 1.75;
-        color: #1e293b;
-    }
-    .substansi-block .ck-toolbar {
-        border-radius: 8px 8px 0 0 !important;
-        background: #f8fafc !important;
-    }
-</style>
+    <link rel="stylesheet" href="{{ asset('css/docx_emulation.css') }}">
 @endpush
 
 @section('content')

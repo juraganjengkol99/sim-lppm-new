@@ -17,16 +17,21 @@
 <div class="card border-0 shadow-sm" style="border-radius:12px;">
     <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
         <h5 class="mb-0 fw-bold" style="color:#1e293b;font-size:1.1rem;">Daftar Akun Pengguna</h5>
-        <form action="{{ route('master.pengguna.index') }}" method="GET" class="d-flex flex-wrap gap-2">
-            <select name="role" class="form-select" style="width:150px;border-radius:8px;" onchange="this.form.submit()">
+        <form action="{{ route('master.pengguna.index') }}" method="GET" class="d-flex flex-wrap align-items-center gap-2">
+            @if(request('search') || request('role'))
+                <a href="{{ route('master.pengguna.index') }}" class="btn btn-light text-danger d-flex align-items-center gap-1" style="border-radius: 8px; border: 1px solid #fecaca; font-size: 0.85rem; font-weight: 500; height: 38px; padding: 0 12px;">
+                    <i class="bi bi-x-circle-fill"></i> Bersihkan
+                </a>
+            @endif
+            <select name="role" class="form-select filter-select" style="width:150px;" onchange="this.form.submit()">
                 <option value="">Semua Role</option>
-                @foreach(['ADMIN','OPERATOR','DOSEN','REVIEWER','MAHASISWA','KEUANGAN','PIMPINAN'] as $role)
+                @foreach(['ADMIN','OPERATOR','DOSEN','MAHASISWA','KEUANGAN','PIMPINAN'] as $role)
                     <option value="{{ $role }}" {{ request('role') == $role ? 'selected' : '' }}>{{ $role }}</option>
                 @endforeach
             </select>
-            <div class="input-group" style="max-width:300px;">
-                <input type="text" name="search" class="form-control" placeholder="Cari nama atau username..." value="{{ request('search') }}" style="border-radius:8px 0 0 8px;">
-                <button type="submit" class="btn btn-outline-secondary" style="border-radius:0 8px 8px 0;"><i class="bi bi-search"></i></button>
+            <div class="position-relative" style="width:260px;">
+                <i class="bi bi-search text-muted" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; pointer-events: none;"></i>
+                <input type="text" name="search" class="form-control filter-search-input" placeholder="Cari nama atau username..." value="{{ request('search') }}">
             </div>
         </form>
     </div>

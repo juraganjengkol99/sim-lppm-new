@@ -17,10 +17,15 @@
 <div class="card border-0 shadow-sm" style="border-radius:12px;">
     <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
         <h5 class="mb-0 fw-bold" style="color:#1e293b;font-size:1.1rem;">Daftar Mahasiswa</h5>
-        <form action="{{ route('master.mahasiswa.index') }}" method="GET" class="d-flex" style="max-width:350px;">
-            <div class="input-group">
-                <input type="text" name="search" class="form-control" placeholder="Cari nama atau NIM..." value="{{ request('search') }}" style="border-radius:8px 0 0 8px;">
-                <button type="submit" class="btn btn-outline-secondary" style="border-radius:0 8px 8px 0;"><i class="bi bi-search"></i></button>
+        <form action="{{ route('master.mahasiswa.index') }}" method="GET" class="d-flex align-items-center gap-2">
+            @if(request('search'))
+                <a href="{{ route('master.mahasiswa.index') }}" class="btn btn-light text-danger d-flex align-items-center gap-1" style="border-radius: 8px; border: 1px solid #fecaca; font-size: 0.85rem; font-weight: 500; height: 38px; padding: 0 12px;">
+                    <i class="bi bi-x-circle-fill"></i> Bersihkan
+                </a>
+            @endif
+            <div class="position-relative" style="width:260px;">
+                <i class="bi bi-search text-muted" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; pointer-events: none;"></i>
+                <input type="text" name="search" class="form-control filter-search-input" placeholder="Cari nama atau NIM..." value="{{ request('search') }}">
             </div>
         </form>
     </div>
@@ -31,6 +36,7 @@
                     <tr>
                         <th class="ps-4 py-3 border-0">NIM</th>
                         <th class="py-3 border-0">Nama Lengkap</th>
+                        <th class="py-3 border-0">L/P</th>
                         <th class="py-3 border-0">Program Studi</th>
                         <th class="py-3 border-0">Angkatan</th>
                         <th class="py-3 border-0">Status</th>
@@ -47,6 +53,7 @@
                                     <div class="text-muted" style="font-size:.75rem;">{{ $mhs->email }}</div>
                                 @endif
                             </td>
+                            <td>{{ $mhs->jenis_kelamin }}</td>
                             <td>
                                 <span class="badge" style="background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;">
                                     {{ $mhs->unitKerja ? $mhs->unitKerja->nama_unit : '-' }}
@@ -75,7 +82,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center py-5 text-muted">
+                            <td colspan="7" class="text-center py-5 text-muted">
                                 <i class="bi bi-mortarboard fs-1 d-block mb-2 text-black-50"></i>
                                 Belum ada data mahasiswa.
                             </td>

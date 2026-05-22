@@ -50,7 +50,7 @@
                             <label class="form-label fw-bold" style="font-size:.85rem;color:#475569;">Role / Hak Akses <span class="text-danger">*</span></label>
                             <select name="role" id="roleSelect" class="form-select @error('role') is-invalid @enderror" required onchange="toggleMapping()">
                                 <option value="">-- Pilih Role --</option>
-                                @foreach(['ADMIN','OPERATOR','DOSEN','REVIEWER','MAHASISWA','KEUANGAN','PIMPINAN'] as $role)
+                                @foreach(['ADMIN','OPERATOR','DOSEN','MAHASISWA','KEUANGAN','PIMPINAN'] as $role)
                                     <option value="{{ $role }}" {{ old('role') == $role ? 'selected' : '' }}>{{ $role }}</option>
                                 @endforeach
                             </select>
@@ -73,7 +73,7 @@
                                     </option>
                                 @endforeach
                             </select>
-                            <small class="text-muted" style="font-size:.7rem;">Wajib jika role adalah DOSEN atau REVIEWER agar bisa dipasangkan dengan NIDN.</small>
+                            <small class="text-muted" style="font-size:.7rem;">Wajib jika role adalah DOSEN agar bisa dipasangkan dengan NIDN.</small>
                         </div>
 
                         <div class="col-md-6" id="mahasiswaMapping" style="display:none;">
@@ -169,8 +169,8 @@
         const mahasiswaMap = document.getElementById('mahasiswaMapping');
         const unitMap = document.getElementById('unitMapping');
         
-        // Tampilkan link dosen jika role DOSEN atau REVIEWER
-        dosenMap.style.display = (role === 'DOSEN' || role === 'REVIEWER') ? 'block' : 'none';
+        // Tampilkan link dosen jika role DOSEN
+        dosenMap.style.display = (role === 'DOSEN') ? 'block' : 'none';
         
         // Tampilkan link mahasiswa jika role MAHASISWA
         mahasiswaMap.style.display = (role === 'MAHASISWA') ? 'block' : 'none';

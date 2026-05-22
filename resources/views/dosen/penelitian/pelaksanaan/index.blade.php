@@ -33,7 +33,12 @@
                             <td class="ps-4">
                                 <div class="fw-bold text-primary">{{ $prop->judul }}</div>
                                 <div class="text-muted" style="font-size:.75rem;">
-                                    Kode: {{ $prop->kode_proposal }}
+                                    Kode: {{ $prop->kode_proposal }} | 
+                                    @if($prop->id_ketua == Auth::user()->id_dosen)
+                                        <span class="badge bg-primary rounded-pill" style="font-size:.7rem;">Ketua</span>
+                                    @else
+                                        <span class="badge bg-info text-dark rounded-pill" style="font-size:.7rem;">Anggota</span>
+                                    @endif
                                 </div>
                             </td>
                             <td>{{ $prop->tahun_pelaksanaan }}</td>
